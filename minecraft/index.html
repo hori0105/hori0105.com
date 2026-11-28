@@ -439,6 +439,12 @@
       font-weight: 700;
     }
 
+    .gallery-image {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
     .gallery-caption {
       padding: 14px 18px;
       font-size: 0.95rem;
@@ -805,7 +811,11 @@
           </div>
 
           <div class="gallery-card">
-            <div class="gallery-thumb">SCREENSHOT 02<br>サバイバル建築</div>
+            <img
+              class="gallery-image"
+              src="/images/2026-11-29_00.35.41.png"
+              alt="Kahlheitのサバイバルワールドの風景"
+              loading="lazy">
             <div class="gallery-caption">サバイバルワールド風景</div>
           </div>
 
