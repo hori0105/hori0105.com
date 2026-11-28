@@ -485,6 +485,41 @@
       border: 2px solid var(--color-cyan);
     }
 
+    .join-instructions {
+      margin: 0 auto 22px;
+      max-width: 680px;
+      color: #DCE9EE;
+    }
+
+    .discord-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      padding: 13px 25px;
+      border: 2px solid #5865F2;
+      border-radius: 9px;
+      background: #5865F2;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .discord-link:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .discord-link svg {
+      width: 25px;
+      height: 25px;
+      flex: 0 0 25px;
+      fill: currentColor;
+    }
+
     .disclaimer-note {
       margin-top: 24px;
       font-size: 0.85rem;
@@ -808,11 +843,22 @@
     <section id="join" class="page-section section-tight" aria-label="サーバーへの参加案内">
       <div class="container">
         <div class="join-banner">
-          <h2>Kahlheitへの参加・最新情報</h2>
-          <p>
-            参加方法の詳細やサーバー公開のお知らせは、公式DiscordおよびX（旧Twitter）にて案内しています。質問がある場合もお気軽にお問い合わせください。
+          <h2>Kahlheitへの参加方法</h2>
+          <p class="join-instructions">
+            参加を希望される方は、まず公式Discordサーバーへ参加してください。<br>
+            Discord内の<strong>スレッドにある「新規申請」</strong>から申請をお願いします。
           </p>
-          <a href="../contact/" class="btn btn-cyan">参加・問い合わせについて聞く →</a>
+          <a
+            href="https://discord.gg/SQegw272w8"
+            class="discord-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="DiscordのKahlheitサーバーに参加する">
+            <svg viewBox="0 0 24 24" role="img" aria-label="Discord">
+              <path d="M19.73 5.35a18.2 18.2 0 0 0-4.48-1.39.07.07 0 0 0-.08.04c-.19.34-.4.79-.55 1.14a16.8 16.8 0 0 0-5.04 0c-.15-.36-.36-.8-.56-1.14a.08.08 0 0 0-.08-.04 18.15 18.15 0 0 0-4.48 1.39.07.07 0 0 0-.03.03C1.58 9.54.8 13.6 1.19 17.6a.09.09 0 0 0 .04.06 18.3 18.3 0 0 0 5.49 2.78.08.08 0 0 0 .09-.03c.42-.57.79-1.17 1.11-1.8a.08.08 0 0 0-.04-.11 12.1 12.1 0 0 1-1.72-.82.08.08 0 0 1-.01-.13l.34-.27a.08.08 0 0 1 .08-.01c3.61 1.65 7.52 1.65 11.09 0a.08.08 0 0 1 .08.01l.34.27a.08.08 0 0 1-.01.13c-.55.32-1.13.59-1.73.82a.08.08 0 0 0-.04.11c.33.63.7 1.23 1.11 1.8a.08.08 0 0 0 .09.03 18.25 18.25 0 0 0 5.5-2.78.09.09 0 0 0 .04-.06c.46-4.62-.77-8.65-3.25-12.22a.07.07 0 0 0-.03-.03ZM8.02 14.8c-1.08 0-1.97-.99-1.97-2.2s.87-2.2 1.97-2.2 1.99 1 1.97 2.2c0 1.21-.87 2.2-1.97 2.2Zm7.96 0c-1.08 0-1.97-.99-1.97-2.2s.87-2.2 1.97-2.2 1.99 1 1.97 2.2c0 1.21-.87 2.2-1.97 2.2Z"/>
+            </svg>
+            <span>Kahlheit</span>
+          </a>
         </div>
 
         <p class="disclaimer-note">
