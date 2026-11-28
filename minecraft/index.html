@@ -343,6 +343,73 @@
       font-weight: 700;
     }
 
+    .live-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: #E8EEF0;
+      color: #40545D;
+    }
+
+    .live-status::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .live-status.online {
+      background: #E4F7EC;
+      color: #147A3D;
+    }
+
+    .live-status.offline {
+      background: #FCE8E8;
+      color: #B42318;
+    }
+
+    .live-status.checking,
+    .live-status.unknown {
+      background: #E8EEF0;
+      color: #52636B;
+    }
+
+    .status-detail {
+      display: block;
+      margin-top: 5px;
+      color: var(--color-muted);
+      font-size: 0.88rem;
+    }
+
+    .server-address {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-weight: 700;
+    }
+
+    .copy-address {
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      padding: 4px 9px;
+      background: #F4FAFB;
+      color: var(--color-teal);
+      font: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .copy-address:hover {
+      background: #E5F5F7;
+    }
+
     /* GALLERY (PC: 3 cols / Tablet: 2 cols / Mobile: 1 col) */
     .gallery-grid {
       display: grid;
@@ -659,11 +726,30 @@
               </tr>
               <tr>
                 <th>サーバーアドレス</th>
-                <td><span class="status-badge">準備中</span></td>
+                <td>
+                  <span class="server-address">
+                    <span id="server-address">mc.hori0105.com</span>
+                    <button class="copy-address" type="button" onclick="copyServerAddress()">アドレスをコピー</button>
+                  </span>
+                </td>
               </tr>
               <tr>
-                <th>公開ステータス</th>
-                <td><span class="status-badge">情報公開準備中</span></td>
+                <th>Java Edition</th>
+                <td>
+                  <span id="java-status" class="live-status checking" aria-live="polite">確認中</span>
+                  <span id="java-players" class="status-detail">サーバー情報を取得しています…</span>
+                </td>
+              </tr>
+              <tr>
+                <th>統合版（Bedrock）</th>
+                <td>
+                  <span id="bedrock-status" class="live-status checking" aria-live="polite">確認中</span>
+                  <span id="bedrock-players" class="status-detail">サーバー情報を取得しています…</span>
+                </td>
+              </tr>
+              <tr>
+                <th>最終確認</th>
+                <td id="status-updated" aria-live="polite">確認中…</td>
               </tr>
             </tbody>
           </table>
@@ -760,6 +846,84 @@
       const isOpen = nav.classList.toggle('is-open');
       button.setAttribute('aria-expanded', String(isOpen));
     }
+
+    const KAHLHEIT_ADDRESS = 'mc.hori0105.com';
+    const STATUS_API_BASE = 'https://api.mcstatus.io/v2/status';
+    const STATUS_REFRESH_MS = 60000;
+
+    async function fetchEditionStatus(edition) {
+      const response = await fetch(
+        `${STATUS_API_BASE}/${edition}/${encodeURIComponent(KAHLHEIT_ADDRESS)}?query=false&timeout=5`,
+        { cache: 'no-store' }
+      );
+      if (!response.ok) {
+        throw new Error(`Status API returned ${response.status}`);
+      }
+      return response.json();
+    }
+
+    function showEditionStatus(prefix, data, error) {
+      const badge = document.getElementById(`${prefix}-status`);
+      const players = document.getElementById(`${prefix}-players`);
+
+      if (error || !data) {
+        badge.textContent = '確認できません';
+        badge.className = 'live-status unknown';
+        players.textContent = 'ステータス情報を取得できませんでした。';
+        return;
+      }
+
+      if (data.online) {
+        badge.textContent = 'ONLINE';
+        badge.className = 'live-status online';
+        const online = data.players?.online ?? 0;
+        const max = data.players?.max ?? '?';
+        const version = data.version?.name ? ` / ${data.version.name}` : '';
+        players.textContent = `プレイヤー：${online} / ${max}${version}`;
+      } else {
+        badge.textContent = 'OFFLINE';
+        badge.className = 'live-status offline';
+        players.textContent = '現在、サーバーから応答がありません。';
+      }
+    }
+
+    async function updateServerStatus() {
+      const updated = document.getElementById('status-updated');
+      updated.textContent = '確認中…';
+
+      const [javaResult, bedrockResult] = await Promise.allSettled([
+        fetchEditionStatus('java'),
+        fetchEditionStatus('bedrock')
+      ]);
+
+      const javaData = javaResult.status === 'fulfilled' ? javaResult.value : null;
+      const bedrockData = bedrockResult.status === 'fulfilled' ? bedrockResult.value : null;
+
+      showEditionStatus('java', javaData, javaResult.status === 'rejected');
+      showEditionStatus('bedrock', bedrockData, bedrockResult.status === 'rejected');
+
+      if (javaData?.online || bedrockData?.online) {
+        updated.textContent = `オンライン確認済み：${new Date().toLocaleString('ja-JP')}`;
+      } else if (javaResult.status === 'fulfilled' && bedrockResult.status === 'fulfilled') {
+        updated.textContent = `最終確認：${new Date().toLocaleString('ja-JP')}`;
+      } else {
+        updated.textContent = 'ステータス確認に失敗しました。時間をおいて再読み込みしてください。';
+      }
+    }
+
+    async function copyServerAddress() {
+      try {
+        await navigator.clipboard.writeText(KAHLHEIT_ADDRESS);
+        const button = document.querySelector('.copy-address');
+        button.textContent = 'コピーしました';
+        setTimeout(() => { button.textContent = 'アドレスをコピー'; }, 1800);
+      } catch (error) {
+        window.prompt('サーバーアドレスをコピーしてください', KAHLHEIT_ADDRESS);
+      }
+    }
+
+    updateServerStatus();
+    setInterval(updateServerStatus, STATUS_REFRESH_MS);
   </script>
 </body>
 </html>
