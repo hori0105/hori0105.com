@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="hori/ホリへのお問い合わせページ。動画・ゲーム実況・Kahlheit Minecraftサーバーに関するご連絡はこちらから。">
+  <meta name="description" content="hori/ホリへのおお問い合わせページ。動画・ゲーム実況・Kahlheit Minecraftサーバーに関するご連絡はこちらから。">
   <meta name="theme-color" content="#0B1F2A">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
-  <title>お問い合わせ | hori/ホリの取扱説明書</title>
+  <title>おお問い合わせ | hori/ホリの取扱説明書</title>
   <style>
     :root {
       --color-cyan: #00FFFF;
@@ -483,7 +483,7 @@
         <a href="../profile/">プロフィール</a>
         <a href="../blog/">ブログ</a>
         <a href="../minecraft/">Minecraft</a>
-        <a href="../contact/" class="nav-cta" aria-current="page">問い合わせ</a>
+        <a href="../contact/" class="nav-cta" aria-current="page">お問い合わせ</a>
       </nav>
     </div>
   </header>
@@ -492,9 +492,9 @@
 
     <section class="page-hero">
       <div class="container">
-        <p class="breadcrumb"><a href="../">ホーム</a> / お問い合わせ</p>
-        <h1>お問い合わせ</h1>
-        <p>動画や活動に関するご連絡、Kahlheit Minecraftサーバーへの質問・参加希望など、お気軽にお問い合わせください。</p>
+        <p class="breadcrumb"><a href="../">ホーム</a> / おお問い合わせ</p>
+        <h1>おお問い合わせ</h1>
+        <p>動画や活動に関するご連絡、Kahlheit Minecraftサーバーへの質問・参加希望など、お気軽におお問い合わせください。</p>
       </div>
     </section>
 
@@ -523,13 +523,13 @@
 
               <div class="form-group">
                 <label class="form-label" for="inquiry-topic">
-                  お問い合わせ種別<span class="required-mark">必須</span>
+                  おお問い合わせ種別<span class="required-mark">必須</span>
                 </label>
                 <select id="inquiry-topic" name="topic" class="form-control" required>
                   <option value="Kahlheit Minecraftサーバーについて">Kahlheit Minecraftサーバーについて</option>
                   <option value="動画・ゲーム実況・コラボについて">動画・ゲーム実況・コラボについて</option>
                   <option value="サイト・制作物について">サイト・制作物について</option>
-                  <option value="その他のお問い合わせ">その他のお問い合わせ</option>
+                  <option value="その他のおお問い合わせ">その他のおお問い合わせ</option>
                 </select>
               </div>
 
@@ -548,7 +548,7 @@
 
               <div class="form-group">
                 <label class="form-label" for="inquiry-message">
-                  お問い合わせ内容<span class="required-mark">必須</span>
+                  おお問い合わせ内容<span class="required-mark">必須</span>
                 </label>
                 <textarea
                   id="inquiry-message"
@@ -615,7 +615,7 @@
       <div class="footer-links" aria-label="SNS・連絡先リンク">
         <a href="https://youtube.com/@hori0105" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
         <a href="https://x.com/hori0105" target="_blank" rel="noopener noreferrer">X / SNS ↗</a>
-        <a href="../contact/">お問い合わせ</a>
+        <a href="../contact/">おお問い合わせ</a>
         <a href="mailto:contact@hori0105.com">メール</a>
       </div>
     </div>
@@ -636,12 +636,12 @@
       const reply = document.getElementById('sender-reply').value.trim();
       const message = document.getElementById('inquiry-message').value.trim();
 
-      const subject = encodeURIComponent('【お問い合わせ】' + topic + '（' + name + '様）');
+      const subject = encodeURIComponent('【おお問い合わせ】' + topic + '（' + name + '様）');
       const body = encodeURIComponent(
         'お名前：' + name + '\n' +
         '種別：' + topic + '\n' +
         '返信先：' + reply + '\n\n' +
-        '--- お問い合わせ内容 ---\n' +
+        '--- おお問い合わせ内容 ---\n' +
         message
       );
 
