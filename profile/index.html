@@ -215,14 +215,10 @@
       width: 140px;
       height: 140px;
       border-radius: 50%;
-      background-color: var(--color-navy);
-      color: var(--color-cyan);
       border: 3px solid var(--color-teal);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      font-weight: 800;
+      object-fit: cover;
+      display: block;
+      flex-shrink: 0;
     }
 
     .profile-badge {
@@ -522,7 +518,7 @@
           </div>
 
         <div class="profile-card">
-          <div class="profile-avatar">hori</div>
+          <img class="profile-avatar" src="/images/avatar.png" alt="hori / ホリのプロフィール画像">
 
           <div>
             <span class="profile-badge">ABOUT ME</span>
