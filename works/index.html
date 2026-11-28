@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="hori/ホリの作品一覧・詳細ページ。Minecraftサーバー運営、ゲーム実況・動画、独自カスタマイズなどを紹介しています。">
+  <meta name="description" content="hori/ホリの取扱説明書。ゲーム、動画、Minecraft、日々の活動やプロフィールをまとめた個人サイトです。">
   <meta name="theme-color" content="#0B1F2A">
-  <title>作品 | hori/ホリの取扱説明書</title>
+  <title>hori/ホリの取扱説明書</title>
   <style>
     :root {
       --color-cyan: #00FFFF;
@@ -107,13 +107,8 @@
       transition: color 0.2s ease;
     }
 
-    .global-nav a:hover,
-    .global-nav a[aria-current="page"] {
+    .global-nav a:hover {
       color: var(--color-cyan);
-    }
-
-    .global-nav a[aria-current="page"] {
-      font-weight: 700;
     }
 
     .nav-cta {
@@ -131,47 +126,111 @@
       transform: translateY(-1px);
     }
 
-    /* PAGE HEADER */
-    .page-hero {
+    /* HERO */
+    .hero {
       background-color: var(--color-cyan);
       color: var(--color-navy);
-      padding: 48px 0;
+      padding: 64px 0;
       border-bottom: 1px solid var(--color-border);
     }
 
-    .breadcrumb {
-      margin: 0 0 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 40px;
+      align-items: center;
     }
 
-    .breadcrumb a {
+    .hero-role {
+      display: inline-block;
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
       color: var(--color-navy);
-      text-decoration: none;
+      letter-spacing: 0.04em;
     }
 
-    .breadcrumb a:hover {
-      text-decoration: underline;
-    }
-
-    .page-hero h1 {
-      margin: 0 0 10px;
-      font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2rem, 4vw, 3rem);
       line-height: 1.25;
       font-weight: 800;
       color: var(--color-navy);
     }
 
-    .page-hero p {
+    .hero-copy {
       margin: 0;
-      max-width: 640px;
-      font-size: 1rem;
+      font-size: 1.05rem;
+      line-height: 1.8;
       color: var(--color-navy);
+      max-width: 580px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 700;
+      transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background-color: var(--color-navy);
+      color: var(--color-cyan);
+      border: 2px solid var(--color-navy);
+    }
+
+    .btn-secondary {
+      background-color: var(--color-white);
+      color: var(--color-navy);
+      border: 2px solid var(--color-navy);
+    }
+
+    .portrait-frame {
+      aspect-ratio: 4 / 3;
+      background-color: var(--color-white);
+      border: 2px solid var(--color-navy);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      color: var(--color-navy);
+    }
+
+    .portrait-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--color-teal);
+      margin-bottom: 6px;
+    }
+
+    .portrait-note {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--color-muted);
     }
 
     /* SECTIONS */
     .page-section {
-      padding: 64px 0;
+      padding: 72px 0;
     }
 
     .section-head {
@@ -191,10 +250,15 @@
       color: var(--color-navy);
     }
 
-    .section-sub {
-      margin: 0;
-      font-size: 0.95rem;
-      color: var(--color-muted);
+    .more-link {
+      text-decoration: none;
+      font-weight: 700;
+      color: var(--color-teal);
+      font-size: 1rem;
+    }
+
+    .more-link:hover {
+      text-decoration: underline;
     }
 
     /* WORKS GRID (PC: 3 cols / Tablet: 2 cols / Mobile: 1 col) */
@@ -259,90 +323,139 @@
       color: var(--color-navy);
     }
 
-    /* WORK DETAILS */
-    .details-section {
+    /* PROFILE + BLOG/NEWS TWO-COLUMN */
+    .split-section {
       padding-top: 0;
     }
 
-    .detail-list {
-      display: flex;
-      flex-direction: column;
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 28px;
+      align-items: start;
     }
 
-    .detail-card {
+    .panel-box {
       background-color: var(--color-white);
       border: 1px solid var(--color-border);
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 28px;
-      display: grid;
-      grid-template-columns: 340px 1fr;
-      gap: 28px;
-      align-items: center;
     }
 
-    .detail-thumb {
-      aspect-ratio: 16 / 10;
+    .panel-badge {
+      display: inline-block;
+      background-color: var(--color-cyan);
+      color: var(--color-navy);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+    }
+
+    .profile-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+
+    .profile-avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
       background-color: var(--color-navy);
       color: var(--color-cyan);
-      border-radius: 10px;
+      border: 2px solid var(--color-teal);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px;
-      text-align: center;
       font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .profile-name {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-navy);
+    }
+
+    .profile-sub {
+      margin: 4px 0 0;
       font-size: 0.95rem;
-    }
-
-    .detail-content h3 {
-      margin: 10px 0 10px;
-      font-size: 1.4rem;
-      line-height: 1.35;
-      color: var(--color-navy);
-    }
-
-    .detail-desc {
-      margin: 0 0 16px;
-      color: var(--color-navy);
-    }
-
-    .detail-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 18px;
-      margin: 0 0 18px;
-      padding: 12px 16px;
-      background-color: var(--color-bg);
-      border-radius: 8px;
-      font-size: 0.92rem;
-    }
-
-    .detail-meta span {
       color: var(--color-muted);
     }
 
-    .detail-meta strong {
+    .profile-bio {
+      margin: 0 0 20px;
       color: var(--color-navy);
     }
 
-    .btn {
-      display: inline-flex;
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .skill-tag {
+      background-color: var(--color-bg);
+      color: var(--color-navy);
+      border: 1px solid var(--color-border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .panel-footer-link {
+      text-align: right;
+    }
+
+    .post-list {
+      list-style: none;
+      margin: 0 0 20px;
+      padding: 0;
+    }
+
+    .post-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .post-item:last-child {
+      border-bottom: none;
+    }
+
+    .post-meta {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 10px 20px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 700;
+      gap: 10px;
+      margin-bottom: 4px;
+      font-size: 0.875rem;
+    }
+
+    .post-date {
+      color: var(--color-muted);
+      font-weight: 600;
+    }
+
+    .post-tag {
       background-color: var(--color-cyan);
       color: var(--color-navy);
-      border: 2px solid var(--color-navy);
-      transition: transform 0.2s ease, opacity 0.2s ease;
+      padding: 1px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
     }
 
-    .btn:hover {
-      transform: translateY(-2px);
+    .post-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--color-navy);
     }
 
     /* FOOTER */
@@ -398,9 +511,8 @@
         gap: 20px;
       }
 
-      .detail-card {
-        grid-template-columns: 280px 1fr;
-        gap: 22px;
+      .hero-grid {
+        gap: 28px;
       }
     }
 
@@ -436,23 +548,32 @@
         flex-wrap: wrap;
       }
 
-      .page-hero {
-        padding: 36px 0;
+      .hero {
+        padding: 44px 0;
       }
 
-      .page-section {
-        padding: 48px 0;
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
       }
 
-      .works-grid {
+      /* スマホではポートレートをテキストの上に表示 */
+      .portrait-frame {
+        order: -1;
+      }
+
+      .works-grid,
+      .split-grid {
         grid-template-columns: 1fr;
         gap: 20px;
       }
 
-      .detail-card {
-        grid-template-columns: 1fr;
+      .page-section {
+        padding: 52px 0;
+      }
+
+      .panel-box {
         padding: 20px;
-        gap: 18px;
       }
     }
 
@@ -471,10 +592,10 @@
 </head>
 <body>
 
-  <!-- ヘッダー -->
+  <!-- 1. ヘッダー -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html">hori/ホリの取扱説明書</a>
+      <a class="brand" href="./">hori/ホリの取扱説明書</a>
 
       <button
         type="button"
@@ -486,36 +607,50 @@
       </button>
 
       <nav id="global-nav" class="global-nav" aria-label="メインナビゲーション">
-        <a href="works.html" aria-current="page">作品</a>
-        <a href="profile.html">プロフィール</a>
-        <a href="blog.html">ブログ</a>
-        <a href="minecraft.html">Minecraft</a>
-        <a href="contact.html" class="nav-cta">連絡する</a>
+        <a href="./works/">作品</a>
+        <a href="./profile/">プロフィール</a>
+        <a href="./blog/">ブログ</a>
+        <a href="./minecraft/">Minecraft</a>
+        <a href="./contact/" class="nav-cta">連絡する</a>
       </nav>
     </div>
   </header>
 
   <main>
 
-    <!-- ページ見出し -->
-    <section class="page-hero">
-      <div class="container">
-        <p class="breadcrumb"><a href="index.html">ホーム</a> / 作品</p>
-        <h1>作品一覧</h1>
-        <p>これまで制作・運営してきたMinecraftサーバーや動画企画、独自カスタマイズの記録です。カードを選ぶと下の詳細へ移動します。</p>
+    <!-- 2. ヒーロー -->
+    <section class="hero" aria-label="メインビジュアル">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-role">hori / ホリ ｜ ゲーム実況・動画・Minecraft</p>
+          <h1>hori/ホリの<br>取扱説明書</h1>
+          <p class="hero-copy">
+            ゲーム、動画、Minecraftサーバー運営、日々の記録をまとめた個人サイトです。
+            気になる作品や活動、連絡先へすぐアクセスできます。
+          </p>
+          <div class="hero-actions">
+            <a href="./works/" class="btn btn-primary">作品を見る</a>
+            <a href="./contact/" class="btn btn-secondary">連絡する</a>
+          </div>
+        </div>
+
+        <div class="portrait-frame">
+          <span class="portrait-label">PORTRAIT / VISUAL</span>
+          <p class="portrait-note">アイコン・イラスト・メイン画像をここに配置できます</p>
+        </div>
       </div>
     </section>
 
-    <!-- 作品一覧（カードグリッド） -->
-    <section class="page-section" aria-labelledby="works-list-heading">
+    <!-- 3. 作品（最新3件） -->
+    <section id="works" class="page-section">
       <div class="container">
         <div class="section-head">
-          <h2 id="works-list-heading">ピックアップ作品</h2>
-          <p class="section-sub">サムネイル（16:10）は順次差し替え可能です</p>
+          <h2>作品</h2>
+          <a href="./works/" class="more-link">すべて見る →</a>
         </div>
 
         <div class="works-grid">
-          <a href="#kahlheit" class="work-card">
+          <a href="./works/#kahlheit" class="work-card">
             <div class="work-thumb">16:10 サムネイル枠<br>KAHLHEIT</div>
             <div class="work-body">
               <span class="work-category">Minecraft</span>
@@ -523,7 +658,7 @@
             </div>
           </a>
 
-          <a href="#videos" class="work-card">
+          <a href="./works/#videos" class="work-card">
             <div class="work-thumb">16:10 サムネイル枠<br>YouTube / Gameplay</div>
             <div class="work-body">
               <span class="work-category">動画・実況</span>
@@ -531,105 +666,91 @@
             </div>
           </a>
 
-          <a href="#tools" class="work-card">
+          <a href="./works/#tools" class="work-card">
             <div class="work-thumb">16:10 サムネイル枠<br>Project / Custom</div>
             <div class="work-body">
               <span class="work-category">制作・運用</span>
               <h3 class="work-title">サーバー構築・独自カスタマイズ</h3>
             </div>
           </a>
-
-          <a href="#website" class="work-card">
-            <div class="work-thumb">16:10 サムネイル枠<br>Web / hori0105.com</div>
-            <div class="work-body">
-              <span class="work-category">Web制作</span>
-              <h3 class="work-title">個人サイト「hori/ホリの取扱説明書」</h3>
-            </div>
-          </a>
         </div>
       </div>
     </section>
 
-    <!-- 作品詳細 -->
-    <section class="page-section details-section" aria-labelledby="works-detail-heading">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="works-detail-heading">作品詳細</h2>
-          <p class="section-sub">各プロジェクトの概要と関連リンク</p>
+    <!-- 4. プロフィール ＋ ブログ・お知らせ -->
+    <section class="page-section split-section" aria-label="プロフィールとブログ・お知らせ">
+      <div class="container split-grid">
+
+        <!-- プロフィール -->
+        <div id="profile" class="panel-box">
+          <span class="panel-badge">プロフィール</span>
+
+          <div class="profile-top">
+            <div class="profile-avatar">hori</div>
+            <div>
+              <h2 class="profile-name">hori / ホリ</h2>
+              <p class="profile-sub">ゲーム実況・動画・オンライン活動</p>
+            </div>
+          </div>
+
+          <p class="profile-bio">
+            ゲーム実況や動画制作、Minecraftのサーバー運営などを行っています。
+            好きなことや試行錯誤の記録をまとめています。
+          </p>
+
+          <div class="skill-tags" aria-label="スキル・特徴">
+            <span class="skill-tag">ゲーム実況</span>
+            <span class="skill-tag">動画・配信</span>
+            <span class="skill-tag">Minecraft運営</span>
+            <span class="skill-tag">ツール・仕組み作り</span>
+          </div>
+
+          <div class="panel-footer-link">
+            <a href="./profile/" class="more-link">経歴をもっと見る →</a>
+          </div>
         </div>
 
-        <div class="detail-list">
+        <!-- ブログ・お知らせ -->
+        <div id="blog" class="panel-box">
+          <span class="panel-badge">ブログ・お知らせ</span>
 
-          <article id="kahlheit" class="detail-card">
-            <div class="detail-thumb">KAHLHEIT<br>MINECRAFT SERVER</div>
-            <div class="detail-content">
-              <span class="work-category">Minecraft</span>
-              <h3>Kahlheit Minecraft Server</h3>
-              <p class="detail-desc">
-                Java版・統合版の両方から参加できるマルチプレイサーバーです。サバイバルでの冒険や建築、ミニゲームなど、幅広いプレイスタイルで楽しめる環境を構築・運営しています。
-              </p>
-              <div class="detail-meta">
-                <span><strong>対応環境：</strong>Java Edition / Bedrock Edition</span>
-                <span><strong>ジャンル：</strong>Survival / Minigames</span>
+          <ul class="post-list">
+            <li class="post-item">
+              <div class="post-meta">
+                <span class="post-date">2026.11.16</span>
+                <span class="post-tag">お知らせ</span>
               </div>
-              <a href="minecraft.html" class="btn">Minecraftページを見る →</a>
-            </div>
-          </article>
+              <h3 class="post-title">Kahlheit Minecraft公式ページへのリンクを追加しました。</h3>
+            </li>
 
-          <article id="videos" class="detail-card">
-            <div class="detail-thumb">YOUTUBE<br>@hori0105</div>
-            <div class="detail-content">
-              <span class="work-category">動画・実況</span>
-              <h3>ゲーム実況・動画アーカイブ</h3>
-              <p class="detail-desc">
-                YouTubeチャンネル「@hori0105」にて、ゲーム実況やプレイ動画の投稿・ライブ配信を行っています。録画・編集から配信環境の調整まで一貫して手掛けています。
-              </p>
-              <div class="detail-meta">
-                <span><strong>配信・投稿先：</strong>YouTube</span>
-                <span><strong>チャンネル：</strong>@hori0105</span>
+            <li class="post-item">
+              <div class="post-meta">
+                <span class="post-date">2026.11.06</span>
+                <span class="post-tag">お知らせ</span>
               </div>
-              <a href="https://youtube.com/@hori0105" target="_blank" rel="noopener noreferrer" class="btn">YouTubeを見る ↗</a>
-            </div>
-          </article>
+              <h3 class="post-title">ホームページを更新しました。</h3>
+            </li>
 
-          <article id="tools" class="detail-card">
-            <div class="detail-thumb">CUSTOM<br>PLUGIN &amp; SYSTEM</div>
-            <div class="detail-content">
-              <span class="work-category">制作・運用</span>
-              <h3>サーバー構築・独自カスタマイズ</h3>
-              <p class="detail-desc">
-                サーバー内のミニゲームギミックやスキルシステム、運用をスムーズにするための各種設定・独自機能の制作を行っています。遊びやすさと安定稼働を重視して設計しています。
-              </p>
-              <div class="detail-meta">
-                <span><strong>領域：</strong>サーバー設計・独自機能実装・環境整備</span>
+            <li class="post-item">
+              <div class="post-meta">
+                <span class="post-date">2026.11.06</span>
+                <span class="post-tag">ブログ</span>
               </div>
-              <a href="minecraft.html" class="btn">関連ページを見る →</a>
-            </div>
-          </article>
+              <h3 class="post-title">hori/ホリの公式サイトを公開中。</h3>
+            </li>
+          </ul>
 
-          <article id="website" class="detail-card">
-            <div class="detail-thumb">WEB<br>hori0105.com</div>
-            <div class="detail-content">
-              <span class="work-category">Web制作</span>
-              <h3>個人サイト「hori/ホリの取扱説明書」</h3>
-              <p class="detail-desc">
-                「一目で伝わる・迷わず回遊できる・更新しやすい」を方針に設計した個人ホームページです。HTMLとCSSのみで構築し、GitHub Pages上で公開・運用しています。
-              </p>
-              <div class="detail-meta">
-                <span><strong>構成：</strong>HTML / CSS（レスポンシブ対応）</span>
-                <span><strong>公開：</strong>GitHub Pages</span>
-              </div>
-              <a href="index.html" class="btn">トップページへ →</a>
-            </div>
-          </article>
-
+          <div class="panel-footer-link">
+            <a href="./blog/" class="more-link">一覧を見る →</a>
+          </div>
         </div>
+
       </div>
     </section>
 
   </main>
 
-  <!-- フッター -->
+  <!-- 5. フッター -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
@@ -640,7 +761,7 @@
       <div class="footer-links" aria-label="SNS・連絡先リンク">
         <a href="https://youtube.com/@hori0105" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
         <a href="https://x.com/hori0105" target="_blank" rel="noopener noreferrer">X / SNS ↗</a>
-        <a href="contact.html">お問い合わせ</a>
+        <a href="./contact/">お問い合わせ</a>
         <a href="mailto:contact@hori0105.com">メール</a>
       </div>
     </div>
