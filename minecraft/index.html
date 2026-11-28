@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0B1F2A">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
-  <title>Minecraft（KAHLHEIT） | hori/ホリの取扱説明書</title>
+  <title>Minecraft（Kahlheit） | hori/ホリの取扱説明書</title>
   <style>
     :root {
       --color-cyan: #00FFFF;
@@ -683,7 +683,7 @@
       <div class="container">
         <p class="breadcrumb"><a href="../">ホーム</a> / Minecraft</p>
         <span class="hero-eyebrow">MINECRAFT MULTIPLAYER SERVER</span>
-        <h1>KAHLHEIT（カルハイト）</h1>
+        <h1>Kahlheit（カルハイト）</h1>
         <p>Java版・統合版の両方に対応したMinecraftマルチプレイサーバーです。ワールド紹介・基本情報・建築ギャラリー・ルールをまとめています。</p>
         <div class="hero-actions">
           <a href="#server-info" class="btn btn-primary">サーバー情報を見る</a>
@@ -743,7 +743,7 @@
             <tbody>
               <tr>
                 <th>サーバー名</th>
-                <td>KAHLHEIT</td>
+                <td>Kahlheit</td>
               </tr>
               <tr>
                 <th>対応エディション</th>
@@ -887,13 +887,13 @@
       button.setAttribute('aria-expanded', String(isOpen));
     }
 
-    const KAHLHEIT_ADDRESS = 'mc.hori0105.com';
+    const Kahlheit_ADDRESS = 'mc.hori0105.com';
     const STATUS_API_BASE = 'https://api.mcstatus.io/v2/status';
     const STATUS_REFRESH_MS = 60000;
 
     async function fetchEditionStatus(edition) {
       const response = await fetch(
-        `${STATUS_API_BASE}/${edition}/${encodeURIComponent(KAHLHEIT_ADDRESS)}?query=false&timeout=5`,
+        `${STATUS_API_BASE}/${edition}/${encodeURIComponent(Kahlheit_ADDRESS)}?query=false&timeout=5`,
         { cache: 'no-store' }
       );
       if (!response.ok) {
@@ -953,12 +953,12 @@
 
     async function copyServerAddress() {
       try {
-        await navigator.clipboard.writeText(KAHLHEIT_ADDRESS);
+        await navigator.clipboard.writeText(Kahlheit_ADDRESS);
         const button = document.querySelector('.copy-address');
         button.textContent = 'コピーしました';
         setTimeout(() => { button.textContent = 'アドレスをコピー'; }, 1800);
       } catch (error) {
-        window.prompt('サーバーアドレスをコピーしてください', KAHLHEIT_ADDRESS);
+        window.prompt('サーバーアドレスをコピーしてください', Kahlheit_ADDRESS);
       }
     }
 
