@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="hori/ホリのプロフィール、経歴・スキル、活動実績をまとめたページです。">
+  <meta name="theme-color" content="#0B1F2A">
+  <title>プロフィール | hori/ホリの取扱説明書</title>
+  <style>
+    :root {
+      --color-cyan: #00FFFF;
+      --color-navy: #0B1F2A;
+      --color-bg: #F4FAFB;
+      --color-teal: #006F7A;
+      --color-white: #FFFFFF;
+      --color-border: #D6E4E8;
+      --color-muted: #4A606B;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--color-navy);
+      background-color: var(--color-bg);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: var(--color-teal);
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--color-navy);
+      color: var(--color-white);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 72px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      color: var(--color-white);
+      text-decoration: none;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      color: var(--color-cyan);
+      border: 1px solid var(--color-cyan);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .global-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .global-nav a {
+      color: var(--color-white);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .global-nav a:hover,
+    .global-nav a[aria-current="page"] {
+      color: var(--color-cyan);
+    }
+
+    .global-nav a[aria-current="page"] {
+      font-weight: 700;
+    }
+
+    .nav-cta {
+      display: inline-block;
+      background-color: var(--color-cyan);
+      color: var(--color-navy) !important;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 700 !important;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    /* PAGE HERO */
+    .page-hero {
+      background-color: var(--color-cyan);
+      color: var(--color-navy);
+      padding: 48px 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .breadcrumb {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .breadcrumb a {
+      color: var(--color-navy);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .page-hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+      line-height: 1.25;
+      font-weight: 800;
+      color: var(--color-navy);
+    }
+
+    .page-hero p {
+      margin: 0;
+      max-width: 640px;
+      font-size: 1rem;
+      color: var(--color-navy);
+    }
+
+    /* SECTIONS */
+    .page-section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.75rem;
+      line-height: 1.3;
+      font-weight: 700;
+      color: var(--color-navy);
+    }
+
+    .section-sub {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--color-muted);
+    }
+
+    /* PROFILE OVERVIEW */
+    .profile-card {
+      background-color: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: 14px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .profile-avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background-color: var(--color-navy);
+      color: var(--color-cyan);
+      border: 3px solid var(--color-teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .profile-badge {
+      display: inline-block;
+      background-color: var(--color-cyan);
+      color: var(--color-navy);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .profile-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.6rem;
+      color: var(--color-navy);
+    }
+
+    .profile-lead {
+      margin: 0 0 20px;
+      color: var(--color-navy);
+    }
+
+    .spec-list {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 10px 20px;
+      margin: 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .spec-list dt {
+      font-weight: 700;
+      color: var(--color-muted);
+    }
+
+    .spec-list dd {
+      margin: 0;
+      color: var(--color-navy);
+    }
+
+    /* SKILLS & MANUAL */
+    .section-tight {
+      padding-top: 0;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .skill-card {
+      background-color: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .skill-tag {
+      display: inline-block;
+      background-color: var(--color-cyan);
+      color: var(--color-navy);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .skill-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      color: var(--color-navy);
+    }
+
+    .skill-card p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--color-muted);
+    }
+
+    /* HISTORY / ACHIEVEMENTS */
+    .history-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .history-item {
+      background-color: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-left: 5px solid var(--color-teal);
+      border-radius: 10px;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 16px;
+      align-items: baseline;
+    }
+
+    .history-date {
+      font-weight: 700;
+      color: var(--color-teal);
+      font-size: 0.95rem;
+    }
+
+    .history-body h3 {
+      margin: 0 0 4px;
+      font-size: 1.1rem;
+      color: var(--color-navy);
+    }
+
+    .history-body p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--color-muted);
+    }
+
+    /* FOOTER */
+    .site-footer {
+      background-color: var(--color-navy);
+      color: var(--color-white);
+      padding: 44px 0;
+      margin-top: 24px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      margin: 0 0 6px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-cyan);
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #C8DCE2;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--color-cyan);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* TABLET: 768px - 1199px */
+    @media (max-width: 1199px) {
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* MOBILE: 767px以下 */
+    @media (max-width: 767px) {
+      .nav-toggle {
+        display: inline-block;
+      }
+
+      .global-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .global-nav.is-open {
+        display: flex;
+      }
+
+      .global-nav a:not(.nav-cta) {
+        padding: 6px 0;
+      }
+
+      .nav-cta {
+        text-align: center;
+      }
+
+      .header-inner {
+        flex-wrap: wrap;
+      }
+
+      .page-hero {
+        padding: 36px 0;
+      }
+
+      .page-section {
+        padding: 48px 0;
+      }
+
+      .profile-card {
+        grid-template-columns: 1fr;
+        padding: 22px;
+        gap: 20px;
+      }
+
+      .profile-avatar {
+        width: 104px;
+        height: 104px;
+      }
+
+      .spec-list {
+        grid-template-columns: 110px 1fr;
+        gap: 8px 12px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .history-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 18px 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">hori/ホリの取扱説明書</a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="global-nav"
+        onclick="toggleMenu(this)">
+        メニュー
+      </button>
+
+      <nav id="global-nav" class="global-nav" aria-label="メインナビゲーション">
+        <a href="works.html">作品</a>
+        <a href="profile.html" aria-current="page">プロフィール</a>
+        <a href="blog.html">ブログ</a>
+        <a href="minecraft.html">Minecraft</a>
+        <a href="contact.html" class="nav-cta">連絡する</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ページ見出し -->
+    <section class="page-hero">
+      <div class="container">
+        <p class="breadcrumb"><a href="index.html">ホーム</a> / プロフィール</p>
+        <h1>プロフィール</h1>
+        <p>hori / ホリの基本情報、得意なこと・スキル、これまでの活動実績をまとめたページです。</p>
+      </div>
+    </section>
+
+    <!-- 基本プロフィール -->
+    <section class="page-section" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="about-heading">基本情報</h2>
+          <p class="section-sub">アイコン写真は後から差し替え可能です</p>
+        </div>
+
+        <div class="profile-card">
+          <div class="profile-avatar">hori</div>
+
+          <div>
+            <span class="profile-badge">ABOUT ME</span>
+            <h2>hori / ホリ</h2>
+            <p class="profile-lead">
+              ゲーム実況や動画制作、Minecraftのマルチプレイサーバー「Kahlheit」の構築・運営を行っています。
+              気になった仕組みや環境は自分の手で試しながら整えるスタイルで活動しています。
+            </p>
+
+            <dl class="spec-list">
+              <dt>活動名</dt>
+              <dd>hori / ホリ</dd>
+
+              <dt>主な活動</dt>
+              <dd>ゲーム実況・動画制作・Minecraftサーバー運営・個人サイト制作</dd>
+
+              <dt>運営サーバー</dt>
+              <dd><a href="minecraft.html">Kahlheit Minecraft Server</a></dd>
+
+              <dt>YouTube</dt>
+              <dd><a href="https://youtube.com/@hori0105" target="_blank" rel="noopener noreferrer">@hori0105 ↗</a></dd>
+
+              <dt>X / SNS</dt>
+              <dd><a href="https://x.com/hori0105" target="_blank" rel="noopener noreferrer">@hori0105 ↗</a></dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- スキル・取扱説明書 -->
+    <section class="page-section section-tight" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="skills-heading">スキル・取扱説明書</h2>
+          <p class="section-sub">できること・大切にしているスタンス</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <span class="skill-tag">GAME &amp; VIDEO</span>
+            <h3>ゲーム実況・動画制作</h3>
+            <p>プレイ動画の録画・編集からライブ配信まで、無理なく楽しく続けられるペースで制作・発信しています。</p>
+          </div>
+
+          <div class="skill-card">
+            <span class="skill-tag">MINECRAFT</span>
+            <h3>サーバー構築・カスタマイズ</h3>
+            <p>Java版・統合版のクロスプレイ環境や独自要素の導入など、遊びやすいワールド作りに取り組んでいます。</p>
+          </div>
+
+          <div class="skill-card">
+            <span class="skill-tag">WORKFLOW</span>
+            <h3>環境整備・仕組み化</h3>
+            <p>配信設定やサイト構成、日々の作業フローなど、分かりやすく管理しやすい形に整えることが得意です。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 活動実績 -->
+    <section class="page-section section-tight" aria-labelledby="history-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="history-heading">活動実績・歩み</h2>
+          <p class="section-sub">主な公開・更新の記録</p>
+        </div>
+
+        <ul class="history-list">
+          <li class="history-item">
+            <span class="history-date">2026.11</span>
+            <div class="history-body">
+              <h3>「hori/ホリの取扱説明書」サイトリニューアル・公開</h3>
+              <p>作品・プロフィール・ブログ・Minecraft・お問い合わせをまとめた個人サイトを構築し、GitHub Pagesで公開。</p>
+            </div>
+          </li>
+
+          <li class="history-item">
+            <span class="history-date">2026.11</span>
+            <div class="history-body">
+              <h3>Kahlheit Minecraft Server 公式ページ公開</h3>
+              <p>Java版・統合版対応マルチプレイサーバー「Kahlheit」の紹介・ルール・参加案内ページを公開。</p>
+            </div>
+          </li>
+
+          <li class="history-item">
+            <span class="history-date">継続活動</span>
+            <div class="history-body">
+              <h3>YouTubeチャンネル「@hori0105」での動画・配信活動</h3>
+              <p>ゲーム実況動画の投稿やオンラインでのマルチプレイ・配信企画を継続中。</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">hori/ホリの取扱説明書</p>
+        <p class="footer-copy">© hori0105.com</p>
+      </div>
+
+      <div class="footer-links" aria-label="SNS・連絡先リンク">
+        <a href="https://youtube.com/@hori0105" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        <a href="https://x.com/hori0105" target="_blank" rel="noopener noreferrer">X / SNS ↗</a>
+        <a href="contact.html">お問い合わせ</a>
+        <a href="mailto:contact@hori0105.com">メール</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu(button) {
+      const nav = document.getElementById('global-nav');
+      const isOpen = nav.classList.toggle('is-open');
+      button.setAttribute('aria-expanded', String(isOpen));
+    }
+  </script>
+</body>
+</html>
