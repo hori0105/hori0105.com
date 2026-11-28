@@ -1,607 +1,765 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Kahlheit Minecraft Server 公式サイト。Java版・統合版対応。サバイバルとミニゲームを楽しもう。">
-<meta name="theme-color" content="#101014">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kahlheit Minecraft Server 公式紹介ページ。Java版・統合版対応のマルチプレイサーバーのワールド紹介、サーバー情報、建築ギャラリー、ルールを掲載しています。">
+  <meta name="theme-color" content="#0B1F2A">
+  <title>Minecraft（KAHLHEIT） | hori/ホリの取扱説明書</title>
+  <style>
+    :root {
+      --color-cyan: #00FFFF;
+      --color-navy: #0B1F2A;
+      --color-bg: #F4FAFB;
+      --color-teal: #006F7A;
+      --color-white: #FFFFFF;
+      --color-border: #D6E4E8;
+      --color-muted: #4A606B;
+    }
 
-<title>KAHLHEIT | Minecraft Server</title>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
 
-<style>
-:root {
-  --bg: #101014;
-  --panel: #19191f;
-  --red: #e52e3b;
-  --white: #f5f5f7;
-  --muted: #a5a5ad;
-}
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+      font-size: 16px;
+    }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--color-navy);
+      background-color: var(--color-bg);
+    }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 90px;
-}
+    img {
+      display: block;
+      max-width: 100%;
+    }
 
-body {
-  background: var(--bg);
-  color: var(--white);
-  font-family: system-ui, -apple-system, sans-serif;
-  line-height: 1.8;
-}
+    a {
+      color: var(--color-teal);
+    }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
 
-/* HEADER */
-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: rgba(16,16,20,.94);
-  border-bottom: 1px solid #292930;
-  backdrop-filter: blur(12px);
-}
+    /* HEADER */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--color-navy);
+      color: var(--color-white);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
 
-.nav {
-  max-width: 1100px;
-  margin: auto;
-  padding: 16px 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-}
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 72px;
+      padding: 12px 0;
+    }
 
-.logo {
-  color: var(--red);
-  font-size: 25px;
-  font-weight: 900;
-  letter-spacing: 3px;
-}
+    .brand {
+      color: var(--color-white);
+      text-decoration: none;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
 
-.nav-links {
-  display: flex;
-  gap: 22px;
-  font-size: 13px;
-  color: #ccc;
-}
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      color: var(--color-cyan);
+      border: 1px solid var(--color-cyan);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
-.nav-links a {
-  transition: .2s;
-}
+    .global-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
 
-.nav-links a:hover {
-  color: var(--red);
-}
+    .global-nav a {
+      color: var(--color-white);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
 
-/* HERO */
-.hero {
-  min-height: 650px;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  padding: 90px 24px;
-  background:
-    linear-gradient(rgba(0,0,0,.48), rgba(10,10,14,.92)),
-    url("images/main.jpg")
-    center/cover;
-  border-bottom: 1px solid #292930;
-}
+    .global-nav a:hover,
+    .global-nav a[aria-current="page"] {
+      color: var(--color-cyan);
+    }
 
-.hero-content {
-  max-width: 850px;
-}
+    .global-nav a[aria-current="page"] {
+      font-weight: 700;
+    }
 
-.eyebrow {
-  color: #ff6871;
-  letter-spacing: 5px;
-  font-size: 12px;
-  font-weight: bold;
-}
+    .nav-cta {
+      display: inline-block;
+      background-color: var(--color-cyan);
+      color: var(--color-navy) !important;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 700 !important;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
 
-.hero h1 {
-  font-size: clamp(48px, 10vw, 100px);
-  line-height: 1.15;
-  letter-spacing: 8px;
-  margin: 20px 0;
-  font-weight: 900;
-  text-shadow: 0 0 35px rgba(229,46,59,.45);
-}
+    .nav-cta:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
 
-.hero p {
-  color: #d0d0d5;
-  margin-bottom: 32px;
-}
+    /* PAGE HERO */
+    .page-hero {
+      background-color: var(--color-cyan);
+      color: var(--color-navy);
+      padding: 52px 0;
+      border-bottom: 1px solid var(--color-border);
+    }
 
-.button {
-  display: inline-block;
-  padding: 13px 30px;
-  background: var(--red);
-  color: white;
-  border-radius: 4px;
-  font-weight: bold;
-  transition: .2s;
-}
+    .breadcrumb {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
 
-.button:hover {
-  background: #ff4653;
-  transform: translateY(-2px);
-}
+    .breadcrumb a {
+      color: var(--color-navy);
+      text-decoration: none;
+    }
 
-.button-outline {
-  display: inline-block;
-  padding: 12px 28px;
-  border: 1px solid #777;
-  border-radius: 4px;
-  margin-left: 8px;
-  transition: .2s;
-}
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
 
-.button-outline:hover {
-  border-color: var(--red);
-  color: #ff6871;
-}
+    .hero-eyebrow {
+      display: inline-block;
+      background-color: var(--color-navy);
+      color: var(--color-cyan);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
 
-/* SECTIONS */
-section {
-  max-width: 1100px;
-  margin: auto;
-  padding: 85px 24px;
-}
+    .page-hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.2;
+      font-weight: 800;
+      color: var(--color-navy);
+    }
 
-.section-title {
-  margin-bottom: 38px;
-}
+    .page-hero p {
+      margin: 0;
+      max-width: 680px;
+      font-size: 1.02rem;
+      color: var(--color-navy);
+    }
 
-.section-title span {
-  display: block;
-  color: var(--red);
-  font-size: 12px;
-  letter-spacing: 4px;
-  font-weight: bold;
-}
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
 
-.section-title h2 {
-  font-size: 32px;
-  margin-top: 5px;
-}
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
 
-.section-title p {
-  color: var(--muted);
-  font-size: 14px;
-  margin-top: 8px;
-}
+    .btn:hover {
+      transform: translateY(-2px);
+    }
 
-/* ABOUT */
-.about-text {
-  max-width: 760px;
-  color: #c5c5cc;
-}
+    .btn-primary {
+      background-color: var(--color-navy);
+      color: var(--color-cyan);
+      border: 2px solid var(--color-navy);
+    }
 
-/* FEATURES */
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
+    .btn-secondary {
+      background-color: var(--color-white);
+      color: var(--color-navy);
+      border: 2px solid var(--color-navy);
+    }
 
-.card {
-  background: var(--panel);
-  border: 1px solid #2b2b33;
-  border-radius: 8px;
-  padding: 28px;
-  transition: .2s;
-}
+    /* SECTIONS */
+    .page-section {
+      padding: 64px 0;
+    }
 
-.card:hover {
-  border-color: var(--red);
-  transform: translateY(-4px);
-}
+    .section-tight {
+      padding-top: 0;
+    }
 
-.card .number {
-  color: var(--red);
-  font-size: 13px;
-  letter-spacing: 2px;
-}
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
 
-.card h3 {
-  margin: 12px 0;
-  font-size: 20px;
-}
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.75rem;
+      line-height: 1.3;
+      font-weight: 700;
+      color: var(--color-navy);
+    }
 
-.card p {
-  color: var(--muted);
-  font-size: 14px;
-}
+    .section-sub {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--color-muted);
+    }
 
-/* SERVER */
-.server-panel {
-  background: linear-gradient(135deg, #21151a, #19191f);
-  border: 1px solid #54252d;
-  border-radius: 10px;
-  padding: 35px;
-}
+    /* WORLD INTRO */
+    .intro-box {
+      background-color: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 28px;
+    }
 
-.server-table {
-  width: 100%;
-  border-collapse: collapse;
-}
+    .intro-box p {
+      margin: 0 0 12px;
+    }
 
-.server-table th,
-.server-table td {
-  padding: 15px 12px;
-  border-bottom: 1px solid #38333a;
-  text-align: left;
-  font-size: 14px;
-}
+    .intro-box p:last-child {
+      margin-bottom: 0;
+    }
 
-.server-table th {
-  color: #ff6871;
-  width: 35%;
-}
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
 
-.status {
-  display: inline-block;
-  color: #f4c66c;
-  background: #42351e;
-  padding: 3px 10px;
-  border-radius: 20px;
-  font-size: 12px;
-}
+    .feature-card {
+      background-color: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 24px;
+    }
 
-/* GALLERY */
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-}
+    .feature-badge {
+      display: inline-block;
+      background-color: var(--color-cyan);
+      color: var(--color-navy);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
 
-.gallery-item {
-  aspect-ratio: 16 / 10;
-  border: 1px dashed #555;
-  border-radius: 8px;
-  background: #1b1b22;
-  display: grid;
-  place-items: center;
-  color: #888;
-  text-align: center;
-  padding: 15px;
-  font-size: 13px;
-}
+    .feature-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      color: var(--color-navy);
+    }
 
-/* RULES */
-.rules {
-  background: var(--panel);
-  border-radius: 8px;
-  padding: 28px;
-  color: #c5c5cc;
-}
+    .feature-card p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--color-muted);
+    }
 
-.rules li {
-  margin: 8px 0 8px 22px;
-}
+    /* SERVER INFO TABLE */
+    .panel-box {
+      background-color: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: 14px;
+      padding: 28px;
+    }
 
-/* JOIN */
-.join {
-  text-align: center;
-  background:
-    linear-gradient(rgba(12,12,16,.9), rgba(12,12,16,.95)),
-    radial-gradient(circle at center, #68232d, #101014);
-  border-top: 1px solid #392128;
-  border-bottom: 1px solid #392128;
-  max-width: none;
-}
+    .server-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
 
-.join-inner {
-  max-width: 750px;
-  margin: auto;
-}
+    .server-table th,
+    .server-table td {
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--color-border);
+      text-align: left;
+      font-size: 0.98rem;
+    }
 
-.join h2 {
-  font-size: 36px;
-  margin-bottom: 15px;
-}
+    .server-table tr:last-child th,
+    .server-table tr:last-child td {
+      border-bottom: none;
+    }
 
-.join p {
-  color: var(--muted);
-  margin-bottom: 28px;
-}
+    .server-table th {
+      width: 32%;
+      color: var(--color-teal);
+      font-weight: 700;
+    }
 
-/* FOOTER */
-footer {
-  text-align: center;
-  padding: 35px 20px;
-  color: #777;
-  font-size: 12px;
-}
+    .status-badge {
+      display: inline-block;
+      background-color: var(--color-cyan);
+      color: var(--color-navy);
+      padding: 2px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
 
-footer strong {
-  color: var(--red);
-  letter-spacing: 3px;
-}
+    /* GALLERY (PC: 3 cols / Tablet: 2 cols / Mobile: 1 col) */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
 
-/* MOBILE */
-@media (max-width: 700px) {
-  .nav {
-    flex-direction: column;
-    gap: 8px;
-  }
+    .gallery-card {
+      background-color: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
 
-  .nav-links {
-    gap: 13px;
-    flex-wrap: wrap;
-    justify-content: center;
-    font-size: 11px;
-  }
+    .gallery-thumb {
+      aspect-ratio: 16 / 10;
+      background-color: var(--color-navy);
+      color: var(--color-cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
 
-  .hero {
-    min-height: 540px;
-  }
+    .gallery-caption {
+      padding: 14px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--color-navy);
+    }
 
-  .hero h1 {
-    letter-spacing: 4px;
-  }
+    /* RULES & JOIN */
+    .rules-list {
+      margin: 0;
+      padding-left: 22px;
+      color: var(--color-navy);
+    }
 
-  .cards,
-  .gallery {
-    grid-template-columns: 1fr;
-  }
+    .rules-list li {
+      margin-bottom: 10px;
+    }
 
-  section {
-    padding: 65px 20px;
-  }
+    .rules-list li:last-child {
+      margin-bottom: 0;
+    }
 
-  .server-panel {
-    padding: 18px;
-    overflow-x: auto;
-  }
+    .join-banner {
+      background-color: var(--color-navy);
+      color: var(--color-white);
+      border-radius: 16px;
+      padding: 40px 32px;
+      text-align: center;
+    }
 
-  .server-table th,
-  .server-table td {
-    font-size: 12px;
-    padding: 12px 8px;
-  }
+    .join-banner h2 {
+      margin: 0 0 12px;
+      font-size: 1.75rem;
+      color: var(--color-cyan);
+    }
 
-  .join h2 {
-    font-size: 28px;
-  }
-}
-</style>
+    .join-banner p {
+      margin: 0 auto 24px;
+      max-width: 620px;
+      color: #DCE9EE;
+    }
+
+    .btn-cyan {
+      background-color: var(--color-cyan);
+      color: var(--color-navy);
+      border: 2px solid var(--color-cyan);
+    }
+
+    .disclaimer-note {
+      margin-top: 24px;
+      font-size: 0.85rem;
+      color: var(--color-muted);
+      text-align: center;
+    }
+
+    /* FOOTER */
+    .site-footer {
+      background-color: var(--color-navy);
+      color: var(--color-white);
+      padding: 44px 0;
+      margin-top: 24px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      margin: 0 0 6px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-cyan);
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #C8DCE2;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--color-cyan);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* TABLET: 768px - 1199px */
+    @media (max-width: 1199px) {
+      .features-grid,
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* MOBILE: 767px以下 */
+    @media (max-width: 767px) {
+      .nav-toggle {
+        display: inline-block;
+      }
+
+      .global-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .global-nav.is-open {
+        display: flex;
+      }
+
+      .global-nav a:not(.nav-cta) {
+        padding: 6px 0;
+      }
+
+      .nav-cta {
+        text-align: center;
+      }
+
+      .header-inner {
+        flex-wrap: wrap;
+      }
+
+      .page-hero {
+        padding: 36px 0;
+      }
+
+      .page-section {
+        padding: 48px 0;
+      }
+
+      .features-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .intro-box,
+      .panel-box,
+      .join-banner {
+        padding: 22px;
+      }
+
+      .server-table th {
+        width: 38%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
-
 <body>
 
-<!-- HEADER -->
-<header>
-  <nav class="nav">
-    <a href="#" class="logo">KAHLHEIT</a>
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">hori/ホリの取扱説明書</a>
 
-    <div class="nav-links">
-      <a href="#about">ABOUT</a>
-      <a href="#features">FEATURES</a>
-      <a href="#server">SERVER</a>
-      <a href="#gallery">GALLERY</a>
-      <a href="#rules">RULES</a>
-      <a href="#join">JOIN</a>
-      <a href="https://hori0105.com/">MAIN PAGE</a>
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="global-nav"
+        onclick="toggleMenu(this)">
+        メニュー
+      </button>
+
+      <nav id="global-nav" class="global-nav" aria-label="メインナビゲーション">
+        <a href="works.html">作品</a>
+        <a href="profile.html">プロフィール</a>
+        <a href="blog.html">ブログ</a>
+        <a href="minecraft.html" aria-current="page">Minecraft</a>
+        <a href="contact.html" class="nav-cta">連絡する</a>
+      </nav>
     </div>
-  </nav>
-</header>
+  </header>
 
-<main>
+  <main>
 
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-content">
-    <div class="eyebrow">MINECRAFT MULTIPLAYER SERVER</div>
+    <!-- ページ見出し -->
+    <section class="page-hero">
+      <div class="container">
+        <p class="breadcrumb"><a href="index.html">ホーム</a> / Minecraft</p>
+        <span class="hero-eyebrow">MINECRAFT MULTIPLAYER SERVER</span>
+        <h1>KAHLHEIT（カルハイト）</h1>
+        <p>Java版・統合版の両方に対応したMinecraftマルチプレイサーバーです。ワールド紹介・基本情報・建築ギャラリー・ルールをまとめています。</p>
+        <div class="hero-actions">
+          <a href="#server-info" class="btn btn-primary">サーバー情報を見る</a>
+          <a href="#join" class="btn btn-secondary">参加方法・案内</a>
+        </div>
+      </div>
+    </section>
 
-    <h1>KAHLHEIT</h1>
+    <!-- ワールド紹介 -->
+    <section id="about" class="page-section" aria-labelledby="world-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="world-heading">ワールド紹介</h2>
+          <p class="section-sub">Kahlheitのコンセプトと遊び方</p>
+        </div>
 
-    <p>
-      YOUR WORLD. YOUR STORY.<br>
-      新しい世界、新しい仲間、新しい冒険。
-    </p>
+        <div class="intro-box">
+          <p>
+            <strong>Kahlheit</strong>は、Minecraftを楽しむプレイヤーが集まるマルチプレイサーバーです。
+            サバイバルでの冒険や建築、仲間との協力プレイ、さらにミニゲームなど、その日の気分に合わせて幅広い遊び方を楽しめます。
+          </p>
+          <p>
+            Java版・統合版のどちらのプレイヤーも同じワールドで一緒に遊べるクロスプレイ環境を整えています。
+          </p>
+        </div>
 
-    <a href="#about" class="button">EXPLORE SERVER</a>
-    <a href="#join" class="button-outline">JOIN US</a>
-  </div>
-</div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <span class="feature-badge">MODE 01</span>
+            <h3>SURVIVAL（サバイバル）</h3>
+            <p>広大なワールドを冒険し、資源集めや拠点建築、探索など自由なサバイバルライフを楽しめます。</p>
+          </div>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="section-title">
-    <span>01 / ABOUT</span>
-    <h2>ABOUT KAHLHEIT</h2>
-    <p>Kahlheitについて</p>
-  </div>
+          <div class="feature-card">
+            <span class="feature-badge">MODE 02</span>
+            <h3>MINIGAMES（ミニゲーム）</h3>
+            <p>サバイバルとはひと味違う、仲間と競い合ったり協力したりして遊べるミニゲーム要素を用意しています。</p>
+          </div>
 
-  <div class="about-text">
-    <p>
-      Kahlheitは、Minecraftを楽しむプレイヤーのための
-      マルチプレイサーバーです。
-    </p>
+          <div class="feature-card">
+            <span class="feature-badge">PLATFORM</span>
+            <h3>CROSS PLAY（クロスプレイ）</h3>
+            <p>Java Edition・Bedrock Edition（統合版）の両方に対応し、機種の垣根を越えて一緒に遊べます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <br>
+    <!-- サーバー基本情報 -->
+    <section id="server-info" class="page-section section-tight" aria-labelledby="server-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="server-heading">サーバー基本情報</h2>
+          <p class="section-sub">接続先や公開状況は随時更新します</p>
+        </div>
 
-    <p>
-      サバイバルでの冒険や建築、仲間との協力、
-      そしてミニゲームなど、さまざまな遊び方を楽しめます。
-    </p>
+        <div class="panel-box">
+          <table class="server-table">
+            <tbody>
+              <tr>
+                <th>サーバー名</th>
+                <td>KAHLHEIT</td>
+              </tr>
+              <tr>
+                <th>対応エディション</th>
+                <td>Java Edition / Bedrock Edition（統合版）</td>
+              </tr>
+              <tr>
+                <th>対応バージョン</th>
+                <td>最新版対応（詳細は後日掲載）</td>
+              </tr>
+              <tr>
+                <th>ゲームモード</th>
+                <td>Survival / Minigames</td>
+              </tr>
+              <tr>
+                <th>サーバーアドレス</th>
+                <td><span class="status-badge">準備中</span></td>
+              </tr>
+              <tr>
+                <th>公開ステータス</th>
+                <td><span class="status-badge">情報公開準備中</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
-    <br>
+    <!-- 建築ギャラリー -->
+    <section id="gallery" class="page-section section-tight" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="gallery-heading">建築ギャラリー</h2>
+          <p class="section-sub">ワールド内のスクリーンショット（16:10）を掲載できます</p>
+        </div>
 
-    <p>
-      Java版・統合版のプレイヤーが集まり、
-      自分だけの物語を作り上げる場所を目指しています。
-    </p>
-  </div>
-</section>
+        <div class="gallery-grid">
+          <div class="gallery-card">
+            <div class="gallery-thumb">SCREENSHOT 01<br>スポーン・拠点エリア</div>
+            <div class="gallery-caption">ロビー・エントランスエリア</div>
+          </div>
 
-<!-- FEATURES -->
-<section id="features">
-  <div class="section-title">
-    <span>02 / FEATURES</span>
-    <h2>SERVER FEATURES</h2>
-    <p>Kahlheitの楽しみ方</p>
-  </div>
+          <div class="gallery-card">
+            <div class="gallery-thumb">SCREENSHOT 02<br>サバイバル建築</div>
+            <div class="gallery-caption">サバイバルワールド風景</div>
+          </div>
 
-  <div class="cards">
+          <div class="gallery-card">
+            <div class="gallery-thumb">SCREENSHOT 03<br>ミニゲームステージ</div>
+            <div class="gallery-caption">ミニゲーム・イベント会場</div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <div class="card">
-      <div class="number">MODE 01</div>
-      <h3>SURVIVAL</h3>
-      <p>
-        広大な世界を冒険し、資源を集め、
-        建築や探索など自由なサバイバルを楽しもう。
-      </p>
+    <!-- サーバールール -->
+    <section id="rules" class="page-section section-tight" aria-labelledby="rules-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="rules-heading">サーバールール</h2>
+          <p class="section-sub">全員が快適に遊ぶための基本ルール</p>
+        </div>
+
+        <div class="panel-box">
+          <ol class="rules-list">
+            <li>他のプレイヤーへの迷惑行為・荒らし行為は禁止です。</li>
+            <li>他人の建築物やチェスト内のアイテムを無断で破壊・取得しないでください。</li>
+            <li>チートクライアントや不正ツール・MODの使用は禁止です。</li>
+            <li>サーバー内チャットおよびDiscordコミュニティではマナーを守ってください。</li>
+            <li>運営スタッフの案内・指示に従ってください。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 参加案内 -->
+    <section id="join" class="page-section section-tight" aria-label="サーバーへの参加案内">
+      <div class="container">
+        <div class="join-banner">
+          <h2>Kahlheitへの参加・最新情報</h2>
+          <p>
+            参加方法の詳細やサーバー公開のお知らせは、公式DiscordおよびX（旧Twitter）にて案内しています。質問がある場合もお気軽にお問い合わせください。
+          </p>
+          <a href="contact.html" class="btn btn-cyan">参加・問い合わせについて聞く →</a>
+        </div>
+
+        <p class="disclaimer-note">
+          Minecraft is a trademark of Mojang Studios. This website is not affiliated with Mojang or Microsoft.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">hori/ホリの取扱説明書</p>
+        <p class="footer-copy">© hori0105.com</p>
+      </div>
+
+      <div class="footer-links" aria-label="SNS・連絡先リンク">
+        <a href="https://youtube.com/@hori0105" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        <a href="https://x.com/hori0105" target="_blank" rel="noopener noreferrer">X / SNS ↗</a>
+        <a href="contact.html">お問い合わせ</a>
+        <a href="mailto:contact@hori0105.com">メール</a>
+      </div>
     </div>
+  </footer>
 
-    <div class="card">
-      <div class="number">MODE 02</div>
-      <h3>MINIGAMES</h3>
-      <p>
-        仲間と競い合ったり、協力したり。
-        サバイバルとは違った遊びを楽しもう。
-      </p>
-    </div>
-
-    <div class="card">
-      <div class="number">PLATFORM</div>
-      <h3>CROSS PLAY</h3>
-      <p>
-        Java版・統合版の両方に対応。
-        異なるエディションの仲間とも遊べます。
-      </p>
-    </div>
-
-  </div>
-</section>
-
-<!-- SERVER INFO -->
-<section id="server">
-  <div class="section-title">
-    <span>03 / SERVER INFO</span>
-    <h2>SERVER INFORMATION</h2>
-    <p>サーバー基本情報</p>
-  </div>
-
-  <div class="server-panel">
-    <table class="server-table">
-      <tr>
-        <th>SERVER NAME</th>
-        <td>KAHLHEIT</td>
-      </tr>
-
-      <tr>
-        <th>EDITION</th>
-        <td>Java Edition / Bedrock Edition</td>
-      </tr>
-
-      <tr>
-        <th>VERSION</th>
-        <td>最新版対応（詳細は後日掲載）</td>
-      </tr>
-
-      <tr>
-        <th>GAME MODE</th>
-        <td>Survival / Minigames</td>
-      </tr>
-
-      <tr>
-        <th>SERVER ADDRESS</th>
-        <td><span class="status">準備中</span></td>
-      </tr>
-
-      <tr>
-        <th>STATUS</th>
-        <td><span class="status">情報公開準備中</span></td>
-      </tr>
-    </table>
-  </div>
-</section>
-
-<!-- GALLERY -->
-<section id="gallery">
-  <div class="section-title">
-    <span>04 / GALLERY</span>
-    <h2>GALLERY</h2>
-    <p>Kahlheitの世界を紹介</p>
-  </div>
-
-  <div class="gallery">
-    <div class="gallery-item">
-      SCREENSHOT 01<br>画像を追加できます
-    </div>
-
-    <div class="gallery-item">
-      SCREENSHOT 02<br>画像を追加できます
-    </div>
-
-    <div class="gallery-item">
-      SCREENSHOT 03<br>画像を追加できます
-    </div>
-  </div>
-</section>
-
-<!-- RULES -->
-<section id="rules">
-  <div class="section-title">
-    <span>05 / RULES</span>
-    <h2>SERVER RULES</h2>
-    <p>快適に遊ぶための基本ルール（公開前に正式ルールへ更新してください）</p>
-  </div>
-
-  <div class="rules">
-    <ol>
-      <li>他のプレイヤーへの迷惑行為は禁止です。</li>
-      <li>他人の建築物やアイテムを無断で破壊・取得しないでください。</li>
-      <li>チート・不正ツールの使用は禁止です。</li>
-      <li>チャットやコミュニティではマナーを守ってください。</li>
-      <li>運営スタッフの案内・指示に従ってください。</li>
-    </ol>
-  </div>
-</section>
-
-<!-- JOIN -->
-<section id="join" class="join">
-  <div class="join-inner">
-    <div class="eyebrow">JOIN THE WORLD</div>
-
-    <h2>YOUR ADVENTURE STARTS HERE.</h2>
-
-    <p>
-      Kahlheitで、新しい冒険を始めよう。<br>
-      参加方法や最新情報は、こちらから確認できます。
-    </p>
-
-    <!-- Discordの招待URLを決めたら下のURLを変更 -->
-    <a href="#" class="button">JOIN DISCORD</a>
-  </div>
-</section>
-
-</main>
-
-<!-- FOOTER -->
-<footer>
-  <strong>KAHLHEIT</strong>
-
-  <p>MINECRAFT MULTIPLAYER SERVER</p>
-  <p>© 2026 KAHLHEIT. All Rights Reserved.</p>
-
-  <p style="margin-top:10px;">
-    Minecraft is a trademark of Mojang Studios.
-    This website is not affiliated with Mojang or Microsoft.
-  </p>
-</footer>
-
+  <script>
+    function toggleMenu(button) {
+      const nav = document.getElementById('global-nav');
+      const isOpen = nav.classList.toggle('is-open');
+      button.setAttribute('aria-expanded', String(isOpen));
+    }
+  </script>
 </body>
 </html>
