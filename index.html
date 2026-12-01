@@ -565,6 +565,17 @@
         gap: 24px;
       }
 
+      /* スマートフォンではタイトルを1行で表示 */
+      .hero h1 {
+        white-space: nowrap;
+        font-size: clamp(1.25rem, 5.4vw, 1.8rem);
+        letter-spacing: -0.035em;
+      }
+
+      .hero h1 br {
+        display: none;
+      }
+
       /* スマホではポートレートをテキストの上に表示 */
       .portrait-frame {
         order: -1;
