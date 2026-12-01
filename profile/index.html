@@ -74,12 +74,23 @@
     }
 
     .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
       color: var(--color-white);
       text-decoration: none;
       font-size: 1.15rem;
       font-weight: 700;
       letter-spacing: 0.02em;
       white-space: nowrap;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      flex: 0 0 30px;
+      object-fit: contain;
+      border-radius: 6px;
     }
 
     .nav-toggle {
@@ -481,7 +492,7 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="../">hori/ホリの取扱説明書</a>
+      <a class="brand" href="../"><img class="brand-icon" src="/favicon.png" alt="" aria-hidden="true">hori/ホリの取扱説明書</a>
 
       <button
         type="button"
