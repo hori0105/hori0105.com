@@ -789,7 +789,7 @@
                 <td>
                   <span id="java-status" class="live-status checking" aria-live="polite">確認中</span>
                   <span id="java-players" class="status-detail">サーバー情報を取得しています…</span>
-                  <span id="java-version" class="status-detail">バージョン情報を取得しています…</span>
+                  <span id="java-version" class="status-detail">ゲームバージョン：取得中…</span>
                 </td>
               </tr>
               <tr>
@@ -797,6 +797,7 @@
                 <td>
                   <span id="bedrock-status" class="live-status checking" aria-live="polite">確認中</span>
                   <span id="bedrock-players" class="status-detail">サーバー情報を取得しています…</span>
+                  <span id="bedrock-version" class="status-detail">ゲームバージョン：取得中…</span>
                 </td>
               </tr>
               <tr>
@@ -928,13 +929,13 @@
     function showEditionStatus(prefix, data, error) {
       const badge = document.getElementById(`${prefix}-status`);
       const players = document.getElementById(`${prefix}-players`);
-      const version = prefix === 'java' ? document.getElementById('java-version') : null;
+      const version = document.getElementById(`${prefix}-version`);
 
       if (error || !data) {
         badge.textContent = '確認できません';
         badge.className = 'live-status unknown';
         players.textContent = 'ステータス情報を取得できませんでした。';
-        if (version) version.textContent = 'バージョン：取得できません';
+        if (version) version.textContent = 'ゲームバージョン：取得できません';
         return;
       }
 
@@ -946,13 +947,13 @@
         players.textContent = `プレイヤー：${online} / ${max}`;
         if (version) {
           const versionName = data.version?.name || data.version?.protocol || '取得できません';
-          version.textContent = `バージョン：${versionName}`;
+          version.textContent = `ゲームバージョン：${versionName}`;
         }
       } else {
         badge.textContent = 'OFFLINE';
         badge.className = 'live-status offline';
         players.textContent = '現在、サーバーから応答がありません。';
-        if (version) version.textContent = 'バージョン：サーバー起動時に取得';
+        if (version) version.textContent = 'ゲームバージョン：サーバー起動時に取得';
       }
     }
 
