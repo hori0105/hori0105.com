@@ -952,7 +952,7 @@
             data.version?.name_raw
           ].filter(Boolean);
           const versionMatch = versionSources
-            .map(value => String(value).match(/(?:^|[^0-9])(\\d+\\.\\d+(?:\\.\\d+)?)(?:$|[^0-9])/))
+            .map(value => String(value).match(/(?:^|[^0-9])(\d+\.\d+(?:\.\d+)?)(?:$|[^0-9])/))
             .find(Boolean);
           const versionName = versionMatch ? versionMatch[1] : '取得不可';
           version.textContent = `Ver. ${versionName}`;
