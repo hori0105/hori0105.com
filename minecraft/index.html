@@ -789,7 +789,7 @@
                 <td>
                   <span id="java-status" class="live-status checking" aria-live="polite">確認中</span>
                   <span id="java-players" class="status-detail">サーバー情報を取得しています…</span>
-                  <span id="java-version" class="status-detail">ゲームバージョン：取得中…</span>
+                  <span id="java-version" class="status-detail">Ver. --</span>
                 </td>
               </tr>
               <tr>
@@ -797,7 +797,7 @@
                 <td>
                   <span id="bedrock-status" class="live-status checking" aria-live="polite">確認中</span>
                   <span id="bedrock-players" class="status-detail">サーバー情報を取得しています…</span>
-                  <span id="bedrock-version" class="status-detail">ゲームバージョン：取得中…</span>
+                  <span id="bedrock-version" class="status-detail">Ver. --</span>
                 </td>
               </tr>
               <tr>
@@ -935,7 +935,7 @@
         badge.textContent = '確認できません';
         badge.className = 'live-status unknown';
         players.textContent = 'ステータス情報を取得できませんでした。';
-        if (version) version.textContent = 'ゲームバージョン：取得できません';
+        if (version) version.textContent = 'Ver. 取得不可';
         return;
       }
 
@@ -946,14 +946,22 @@
         const max = data.players?.max ?? '?';
         players.textContent = `プレイヤー：${online} / ${max}`;
         if (version) {
-          const versionName = data.version?.name || data.version?.protocol || '取得できません';
-          version.textContent = `ゲームバージョン：${versionName}`;
+          const versionSources = [
+            data.version?.name_clean,
+            data.version?.name,
+            data.version?.name_raw
+          ].filter(Boolean);
+          const versionMatch = versionSources
+            .map(value => String(value).match(/(?:^|[^0-9])(\\d+\\.\\d+(?:\\.\\d+)?)(?:$|[^0-9])/))
+            .find(Boolean);
+          const versionName = versionMatch ? versionMatch[1] : '取得不可';
+          version.textContent = `Ver. ${versionName}`;
         }
       } else {
         badge.textContent = 'OFFLINE';
         badge.className = 'live-status offline';
         players.textContent = '現在、サーバーから応答がありません。';
-        if (version) version.textContent = 'ゲームバージョン：サーバー起動時に取得';
+        if (version) version.textContent = 'Ver. サーバー起動時に取得';
       }
     }
 
