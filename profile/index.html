@@ -487,16 +487,20 @@
     }
     .contact-icon{width:1em;height:1em;display:inline-block;vertical-align:-0.15em;margin-right:.45em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
-    /* モバイル表示：フッターリンクを右揃え */
+    /* モバイル表示：タイトル・コピーは左、フッターリンクは右揃え */
     @media (max-width: 767px) {
       .footer-inner {
         align-items: flex-start;
       }
 
       .footer-links {
-        align-self: flex-end;
-        justify-content: flex-end;
+        width: 100%;
+        align-self: stretch;
+        flex-direction: column;
+        align-items: flex-end;
+        justify-content: flex-start;
         text-align: right;
+        gap: 10px;
       }
     }
 </style>
