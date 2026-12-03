@@ -699,15 +699,26 @@
         padding: 0 !important;
       }
     }
-    /* フッター：紙飛行機アイコンを文字の中央に揃える */
+    /* フッター：紙飛行機と文字を同じ行・中央位置で揃える */
+    .site-footer .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35em;
+    }
+
     .site-footer .footer-links a .contact-icon {
       display: block;
       width: 1em;
       height: 1em;
       flex: 0 0 1em;
-      margin: 0 0.35em 0 0;
-      vertical-align: middle;
-      transform: translateY(-0.04em);
+      margin: 0;
+      vertical-align: initial;
+      transform: none;
+    }
+
+    .site-footer .footer-links a span {
+      display: inline-block;
+      line-height: 1;
     }
 
 </style>
@@ -732,7 +743,7 @@
         <a href="../profile/">プロフィール</a>
         <a href="../blog/">ブログ</a>
         <a href="../minecraft/" aria-current="page">Minecraft</a>
-        <a href="../contact/" class="nav-cta"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 2 9 15"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>お問い合わせ</a>
+        <a href="../contact/" class="nav-cta"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 2 9 15"/><path d="m22 2-7 20-4-9-9-4Z"/></svg><span>お問い合わせ</span></a>
       </nav>
     </div>
   </header>
