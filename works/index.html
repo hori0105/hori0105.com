@@ -495,30 +495,34 @@
     }
     .contact-icon{width:1em;height:1em;display:inline-block;vertical-align:-0.15em;margin-right:.45em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
-    /* モバイル：タイトルとコピーライト以外のリンクを横一列で右揃え */
-    @media (max-width: 767px) {
-      .footer-inner {
-        align-items: flex-start;
+    /* モバイル：フッターリンクを横一列で右端に配置 */
+    @media screen and (max-width: 767px) {
+      .site-footer .footer-inner {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
       }
-
+      .site-footer .footer-inner > div:first-child {
+        align-self: flex-start !important;
+      }
       .site-footer .footer-inner > .footer-links {
         display: flex !important;
         flex-direction: row !important;
         flex-wrap: nowrap !important;
-        justify-content: flex-end !important;
-        align-items: center !important;
         width: 100% !important;
         align-self: stretch !important;
-        gap: 10px !important;
+        justify-content: flex-end !important;
+        align-items: center !important;
+        gap: 12px !important;
         white-space: nowrap !important;
       }
-
-      .site-footer .footer-inner > .footer-links a {
+      .site-footer .footer-inner > .footer-links > a {
         display: inline-flex !important;
         flex: 0 0 auto !important;
-        align-items: center;
+        width: auto !important;
+        max-width: none !important;
         margin: 0 !important;
-        font-size: 0.85rem;
+        padding: 0 !important;
       }
     }
 </style>
