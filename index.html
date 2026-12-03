@@ -608,6 +608,19 @@
       }
     }
     .contact-icon{width:1em;height:1em;display:inline-block;vertical-align:-0.15em;margin-right:.45em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+    /* モバイル表示：フッターリンクを右揃え */
+    @media (max-width: 767px) {
+      .footer-inner {
+        align-items: flex-start;
+      }
+
+      .footer-links {
+        align-self: flex-end;
+        justify-content: flex-end;
+        text-align: right;
+      }
+    }
 </style>
 </head>
 <body>
