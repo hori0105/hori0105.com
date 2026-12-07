@@ -304,6 +304,68 @@
       margin-bottom: 0;
     }
 
+    .article-card h4 {
+      margin: 24px 0 10px;
+      font-size: 1.08rem;
+      color: var(--color-navy);
+    }
+
+    .skill-notice {
+      padding: 14px 16px;
+      border-left: 4px solid #d49a36;
+      background: #fff8e9;
+      border-radius: 6px;
+    }
+
+    .skill-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 12px 0 22px;
+    }
+
+    .skill-table {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .skill-table th,
+    .skill-table td {
+      padding: 9px 10px;
+      border: 1px solid var(--color-border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .skill-table th {
+      background: #eaf1fb;
+      color: var(--color-navy);
+      white-space: nowrap;
+    }
+
+    .skill-table tbody tr:nth-child(even) {
+      background: #f6f8fa;
+    }
+
+    .skill-command-list {
+      margin: 0 0 18px;
+      padding-left: 1.4rem;
+      color: var(--color-navy);
+    }
+
+    .skill-command-list li {
+      margin-bottom: 12px;
+    }
+
+    .skill-command-list code {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #eef2f6;
+      font-weight: 700;
+    }
+
     .article-link {
       display: inline-block;
       margin-top: 6px;
@@ -519,6 +581,17 @@
 
         <ul class="post-list">
           <li>
+            <a href="#post-20261119" class="post-row">
+              <div class="post-meta">
+                <span class="post-date">2026.11.19</span>
+                <span class="post-tag">Kahlheit</span>
+              </div>
+              <h3>Minecraft Kahlheit Serverに新要素を追加しました！</h3>
+              <p class="post-excerpt">整地やブランチマイニングで活用できるスキル要素を追加しました。</p>
+            </a>
+          </li>
+
+          <li>
             <a href="#post-20261116" class="post-row">
               <div class="post-meta">
                 <span class="post-date">2026.11.16</span>
@@ -562,6 +635,56 @@
         </div>
 
         <div class="article-list">
+
+          <article id="post-20261119" class="article-card">
+            <div class="post-meta">
+              <span class="post-date">2026.11.19</span>
+              <span class="post-tag">Kahlheit</span>
+            </div>
+            <h3>Minecraft Kahlheit Serverに新要素を追加しました！</h3>
+            <p><strong>Minecraftで整地が好きなそんなあなたに朗報です！</strong></p>
+            <p>整地やブランチマイニングなどで使用できる、スキル要素を追加しました！スキルレベルに応じて採掘範囲が広がり、最大で立体的な範囲を一度に採掘できるようになります。</p>
+            <p class="skill-notice"><strong>※この要素は現時点では暫定版です。</strong>急な仕様変更や、要素の一時停止・リセットを行う場合があります。あらかじめご了承ください。</p>
+
+            <h4>スキル内容・必要ポイント</h4>
+            <p>現時点でのスキル内容と、次のレベルに必要なポイント数は以下のとおりです。</p>
+            <div class="skill-table-wrap">
+              <table class="skill-table">
+                <thead><tr><th>スキルLv</th><th>採掘範囲（高さ×幅×奥行）</th><th>展開基準</th><th>次レベル必要pt</th><th>備考</th></tr></thead>
+                <tbody>
+                  <tr><td>Lv.0</td><td>1×1×1（通常）</td><td>—</td><td>100 pt</td><td>初期状態</td></tr>
+                  <tr><td>Lv.1</td><td>2×1（高さ2×幅1）</td><td>掘ったブロック＋上1マス</td><td>400 pt</td><td>平面（縦）</td></tr>
+                  <tr><td>Lv.2</td><td>3×1（高さ3×幅1）</td><td>上下1マスずつ</td><td>1,000 pt</td><td>平面（縦）</td></tr>
+                  <tr><td>Lv.3</td><td>1×3（高さ1×幅3）</td><td>左右1マスずつ（視線軸に垂直）</td><td>1,500 pt</td><td>平面（横）</td></tr>
+                  <tr><td>Lv.4</td><td>2×3（高さ2×幅3）</td><td>上1マス＋左右1マスずつ</td><td>3,500 pt</td><td>平面（縦横）</td></tr>
+                  <tr><td>Lv.5</td><td>3×3（平面3×3）</td><td>視線に応じた3×3平面</td><td>6,500 pt</td><td>平面（3×3）</td></tr>
+                  <tr><td>Lv.6</td><td>3×3×3</td><td>採掘地点を正面中心として奥へ展開</td><td>22,000 pt</td><td>立体（奥行き2追加）</td></tr>
+                  <tr><td>Lv.7</td><td>5×5×5</td><td>採掘地点を正面中心として奥へ展開</td><td>110,000 pt</td><td>立体（奥行き4追加）</td></tr>
+                  <tr><td>Lv.8</td><td>7×7×7</td><td>採掘地点を正面中心として奥へ展開</td><td>320,000 pt</td><td>立体（奥行き6追加）</td></tr>
+                  <tr><td>Lv.9</td><td>9×9×9</td><td>採掘地点を正面中心として奥へ展開</td><td>750,000 pt</td><td>立体（奥行き8追加）</td></tr>
+                  <tr><td>Lv.10</td><td>11×11×11</td><td>採掘地点を正面中心として奥へ展開</td><td>MAX</td><td>立体（奥行き10追加）</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4>スキルの使用について</h4>
+            <p>現時点でスキルを発動できるのは、<strong>スキルショップで交換したピッケルのみ</strong>です。交換した本人以外が使用した場合はスキルが発動せず、通常のツルハシと同じ動作になります。</p>
+            <p>スキルショップ画面に表示されている本をクリックすると、チャットにスキル情報が表示されます。</p>
+
+            <h4>使用可能なコマンド</h4>
+            <ul class="skill-command-list">
+              <li><code>/skillstatus</code><br>現在のスキルレベルと、次のレベルまでのポイント進捗を表示します。Lv.10の場合は「MAX」と累積ポイントを表示します。</li>
+              <li><code>skillbuy &lt;1～10&gt;</code><br>自身のスキルレベルが指定したレベル以上の場合、該当レベルのスキルツルハシを入手できます。ポイントは消費しません。</li>
+              <li><code>/skillshop</code><br>内蔵GUI（4行チェスト）を開きます。Lv.1～Lv.10の交換項目と、ステータス確認ボタンを利用できます。</li>
+            </ul>
+
+            <h4>最後に</h4>
+            <p>この新要素はまだ試作段階の暫定版です。ご不明な点がございましたら、お気軽にご連絡ください。</p>
+            <p>不具合の報告はもちろん、スキルの追加や仕様変更についてのご提案も受け付けています。</p>
+            <p>まだまだ未完成な部分もあるKahlheit Serverですが、皆さまにお楽しみいただけることを願っています。今後ともよろしくお願いいたします。</p>
+            <a href="../minecraft/" class="article-link">Kahlheit Minecraftページを見る</a>
+          </article>
+
 
           <article id="post-20261116" class="article-card">
             <div class="post-meta">
