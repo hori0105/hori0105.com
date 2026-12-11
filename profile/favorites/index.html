@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="hori / ホリのお気に入りのゲーム・アニメを画像付きで紹介するページです。">
+<meta name="theme-color" content="#0B1F2A">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>好きなゲーム・アニメ | hori/ホリの取扱説明書</title>
+<style>
+:root{--navy:#0B1F2A;--cyan:#00FFFF;--bg:#F4FAFB;--teal:#006F7A;--white:#fff;--border:#D6E4E8;--muted:#4A606B}
+*{box-sizing:border-box}body{margin:0;font-family:"BIZ UDPGothic","Noto Sans JP","Yu Gothic UI","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.75;color:var(--navy);background:var(--bg)}a{color:var(--teal)}
+.container{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:white;border-bottom:1px solid #ffffff22}
+.header-inner{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:9px;color:white;text-decoration:none;font-weight:700;font-size:1.1rem}
+.brand img{width:30px;height:30px;border-radius:6px}
+nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}nav a{color:white;text-decoration:none}nav a:hover{color:var(--cyan)}
+.hero{background:var(--cyan);padding:42px 0}.hero p{margin:0 0 8px}.hero a{color:var(--navy);text-decoration:none}.hero h1{margin:0;font-size:clamp(1.8rem,4vw,2.5rem)}
+section{padding:48px 0}.section-head{margin-bottom:24px}.section-head h2{margin:0;font-size:1.7rem}.section-head p{margin:4px 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{overflow:hidden;background:white;border:1px solid var(--border);border-radius:14px}
+.card img{width:100%;height:240px;object-fit:cover;background:#e8eef0}
+.card-body{padding:18px}.card h3{font-size:1.05rem;line-height:1.5;margin:0 0 8px}.card p{font-size:.9rem;color:var(--muted);margin:0 0 12px}
+.card a{font-weight:700;text-decoration:none}.card a:hover{text-decoration:underline}
+.list-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.list-item{padding:16px 18px;background:white;border:1px solid var(--border);border-radius:10px}
+.list-item a{font-weight:700;text-decoration:none}.list-item a:hover{text-decoration:underline}
+.note{font-size:.85rem;color:var(--muted);margin-top:22px}
+footer{margin-top:24px;padding:34px 0;background:var(--navy);color:white}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.footer-brand{color:var(--cyan);font-weight:700;margin:0 0 6px}.footer-copy{margin:0;color:#C8DCE2;font-size:.9rem}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap}.footer-links a{color:var(--cyan);text-decoration:none;font-weight:600}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.header-inner{align-items:flex-start;flex-direction:column}nav{gap:12px}.grid,.list-grid{grid-template-columns:1fr}.card img{height:220px}}
+</style>
+</head>
+<body>
+<header><div class="container header-inner">
+<a class="brand" href="/"><img src="/favicon.png" alt="">hori/ホリの取扱説明書</a>
+<nav aria-label="メインナビゲーション"><a href="/">ホーム</a><a href="/works/">ギャラリー</a><a href="/profile/">プロフィール</a><a href="/news/">NEWS</a><a href="/minecraft/">Minecraft</a><a href="/contact/">お問い合わせ</a></nav>
+</div></header>
+<main>
+<div class="hero"><div class="container"><p><a href="/profile/">プロフィール</a> / 好きなゲーム・アニメ</p><h1>好きなゲーム・アニメ</h1><p>お気に入りの作品をまとめています。</p></div></div>
+<section><div class="container">
+<div class="section-head"><h2>好きなゲーム</h2><p>公式サイトのビジュアル・情報へのリンク</p></div>
+<div class="grid">
+<article class="card"><a href="https://www.ea.com/ja/games/apex-legends/apex-legends" target="_blank" rel="noopener noreferrer"><img src="https://drop-assets.ea.com/images/3y7UvygiXzw9jlo05Mn3I5/3d6885fa12103d27c410646df999b979/Apex_S31-Season-Page-16x9.jpg?im=AspectCrop%3D%2816%2C9%29%2CxPosition%3D0.32864583333333336%2CyPosition%3D0.4185185185185185" alt="Apex Legends 公式サイト掲載ビジュアル"></a><div class="card-body"><h3>Apex Legends</h3><p>公式サイト掲載ビジュアル</p><a href="https://www.ea.com/ja/games/apex-legends/apex-legends" target="_blank" rel="noopener noreferrer">公式サイト</a></div></article>
+<article class="card"><a href="https://www.minecraft.net/ja-jp" target="_blank" rel="noopener noreferrer"><img src="https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/key-art/MCV_The-Wild-Update_1170x500.jpg" alt="Minecraft 公式サイト"></a><div class="card-body"><h3>Minecraft</h3><p>公式サイト</p><a href="https://www.minecraft.net/ja-jp" target="_blank" rel="noopener noreferrer">公式サイト</a></div></article>
+</div>
+</div></section>
+<section><div class="container">
+<div class="section-head"><h2>好きなアニメ</h2><p>公式サイトで画像を確認できた作品は画像付きで掲載しています。</p></div>
+<div class="grid">
+<article class="card"><a href="https://kadokawa-animation.jp/lineup/haganai" target="_blank" rel="noopener noreferrer"><img src="https://kadokawa-animation.jp/wp-content/uploads/2026/08/kv.jpg" alt="僕は友達が少ない 公式ビジュアル"></a><div class="card-body"><h3>僕は友達が少ない</h3><p>画像出典：KADOKAWA Animation</p><a href="https://kadokawa-animation.jp/lineup/haganai" target="_blank" rel="noopener noreferrer">公式作品ページ</a></div></article>
+<article class="card"><a href="https://hellmode-anime.com/" target="_blank" rel="noopener noreferrer"><img src="https://hellmode-anime.com/wp/wp-content/themes/hellmode/images/kv3.webp" alt="ヘルモード 公式キービジュアル"></a><div class="card-body"><h3>ヘルモード～やりこみ好きのゲーマーは廃設定の異世界で無双する</h3><p>画像出典：TVアニメ公式サイト</p><a href="https://hellmode-anime.com/" target="_blank" rel="noopener noreferrer">公式サイト</a></div></article>
+<article class="card"><a href="https://www.ten-sura.com/anime/tensura" target="_blank" rel="noopener noreferrer"><img src="https://www.ten-sura.com/4GfGdAp7/wp-content/themes/tensura_portal/anime/tensura-portal-anime-tensura/assets/images/kv_4_3.jpg?v=1" alt="転生したらスライムだった件 公式キービジュアル"></a><div class="card-body"><h3>転生したらスライムだった件。</h3><p>画像出典：転スラ公式ポータル</p><a href="https://www.ten-sura.com/anime/tensura" target="_blank" rel="noopener noreferrer">公式アニメサイト</a></div></article>
+<article class="card"><a href="https://www.isesuma-anime.jp/" target="_blank" rel="noopener noreferrer"><div style="height:240px;display:grid;place-items:center;background:#f6e8f0;color:#bd0065;font-weight:800;font-size:1.5rem;padding:20px;text-align:center">異世界はスマートフォンとともに。</div></a><div class="card-body"><h3>異世界はスマートフォンとともに。</h3><p>公式サイトへのリンク</p><a href="https://www.isesuma-anime.jp/" target="_blank" rel="noopener noreferrer">公式サイト</a></div></article>
+</div>
+<div class="note">掲載画像は各作品の公式サイトで公開されている画像を参照しています。画像の権利は各権利者に帰属します。</div>
+</div></section>
+<section style="padding-top:0"><div class="container">
+<div class="section-head"><h2>その他のお気に入り作品</h2><p>作品名一覧</p></div>
+<div class="list-grid">
+<div class="list-item">ドラゴンボール</div>
+<div class="list-item">To LOVEる</div>
+<div class="list-item">この素晴らしい世界に祝福を！</div>
+<div class="list-item">少年メイド</div>
+<div class="list-item">Charlotte</div>
+<div class="list-item">ガヴリールドロップアウト — <a href="https://gabdro.com/" target="_blank" rel="noopener noreferrer">公式サイト</a></div>
+<div class="list-item">ゲーマーズ！</div>
+<div class="list-item">鬼灯の冷徹</div>
+</div>
+</div></section>
+</main>
+<footer><div class="container footer-inner"><div><p class="footer-brand">hori/ホリの取扱説明書</p><p class="footer-copy">© hori0105.com</p></div><div class="footer-links"><a href="https://youtube.com/@hori0105" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://x.com/hori0105" target="_blank" rel="noopener noreferrer">X / SNS</a><a href="/contact/">お問い合わせ</a></div></div></footer>
+</body></html>
