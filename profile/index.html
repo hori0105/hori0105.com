@@ -273,6 +273,49 @@
       color: var(--color-navy);
     }
 
+    /* FAVORITES */
+    .favorites-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .favorite-card {
+      background-color: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .favorite-card h3 {
+      margin: 0 0 16px;
+      color: var(--color-navy);
+      font-size: 1.2rem;
+    }
+
+    .favorite-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .favorite-list li {
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: #eef5f8;
+      color: var(--color-navy);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 700px) {
+      .favorites-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* SKILLS & MANUAL */
     .section-tight {
       padding-top: 0;
@@ -609,6 +652,44 @@
               <dt>X / SNS</dt>
               <dd><a href="https://x.com/hori0105" target="_blank" rel="noopener noreferrer">@hori0105</a></dd>
             </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section section-tight" aria-labelledby="favorites-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="favorites-heading">好きなゲーム・アニメ</h2>
+          <p class="section-sub">お気に入りのゲームとアニメ</p>
+        </div>
+
+        <div class="favorites-grid">
+          <div class="favorite-card">
+            <h3>好きなゲーム</h3>
+            <ul class="favorite-list">
+              <li>Apex Legends</li>
+              <li>Minecraft</li>
+            </ul>
+          </div>
+
+          <div class="favorite-card">
+            <h3>好きなアニメ</h3>
+            <ul class="favorite-list">
+              <li>ドラゴンボール</li>
+              <li>To LOVEる</li>
+              <li>この素晴らしい世界に祝福を！</li>
+              <li>僕は友達が少ない</li>
+              <li>少年メイド</li>
+              <li>Charlotte</li>
+              <li>ガヴリールドロップアウト</li>
+              <li>ゲーマーズ！</li>
+              <li>異世界はスマートフォンとともに。</li>
+              <li>鬼灯の冷徹</li>
+              <li>転生したらスライムだった件。</li>
+              <li>ヘルモード～やりこみ好きのゲーマーは廃設定の異世界で無双する</li>
+              <li>ヒロイン？聖女？いいえ、オールワークスメイドです(誇)！</li>
+            </ul>
           </div>
         </div>
       </div>
