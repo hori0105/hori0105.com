@@ -582,6 +582,19 @@
       line-height: 1;
     }
 
+
+/* プロフィールのドロップダウン */
+.nav-dropdown{position:relative;display:inline-flex;align-items:center}
+.nav-profile-link{display:inline-block}
+.nav-submenu{display:none;position:absolute;top:100%;left:0;min-width:150px;padding:8px 0;background:var(--color-navy, #0B1F2A);border:1px solid rgba(255,255,255,.16);border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.2);z-index:200}
+.nav-submenu a{display:block;padding:9px 16px;white-space:nowrap;color:var(--color-white, #fff);text-decoration:none}
+.nav-submenu a:hover,.nav-submenu a:focus{color:var(--color-cyan, #00FFFF);background:rgba(255,255,255,.08)}
+.nav-dropdown:hover .nav-submenu,.nav-dropdown:focus-within .nav-submenu{display:block}
+@media(max-width:767px){
+  .nav-dropdown{display:flex;flex-direction:column;align-items:stretch;width:100%}
+  .nav-submenu{display:block;position:static;min-width:0;padding:0 0 0 14px;border:0;border-radius:0;box-shadow:none;background:transparent}
+  .nav-submenu a{padding:5px 0 5px 10px}
+}
 </style>
 </head>
 <body>
@@ -601,7 +614,10 @@
 
       <nav id="global-nav" class="global-nav" aria-label="メインナビゲーション">
         <a href="../works/">ギャラリー</a>
-        <a href="../profile/" aria-current="page">プロフィール</a>
+        <div class="nav-dropdown">
+          <a class="nav-profile-link" href="../profile/" aria-current="page">プロフィール</a>
+          <div class="nav-submenu"><a href="../profile/favorites/">好きな物</a></div>
+        </div>
         <a href="../news/">NEWS</a>
         <a href="../minecraft/">Minecraft</a>
         <a href="../contact/" class="nav-cta"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 2 9 15"/><path d="m22 2-7 20-4-9-9-4Z"/></svg><span>お問い合わせ</span></a>
@@ -654,45 +670,6 @@
             </dl>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="page-section section-tight" aria-labelledby="favorites-heading">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="favorites-heading">好きなゲーム・アニメ</h2>
-          <p class="section-sub">お気に入りのゲームとアニメ</p>
-        </div>
-
-        <div class="favorites-grid">
-          <div class="favorite-card">
-            <h3>好きなゲーム</h3>
-            <ul class="favorite-list">
-              <li>Apex Legends</li>
-              <li>Minecraft</li>
-            </ul>
-          </div>
-
-          <div class="favorite-card">
-            <h3>好きなアニメ</h3>
-            <ul class="favorite-list">
-              <li>ドラゴンボール</li>
-              <li>To LOVEる</li>
-              <li>この素晴らしい世界に祝福を！</li>
-              <li>僕は友達が少ない</li>
-              <li>少年メイド</li>
-              <li>Charlotte</li>
-              <li>ガヴリールドロップアウト</li>
-              <li>ゲーマーズ！</li>
-              <li>異世界はスマートフォンとともに。</li>
-              <li>鬼灯の冷徹</li>
-              <li>転生したらスライムだった件。</li>
-              <li>ヘルモード～やりこみ好きのゲーマーは廃設定の異世界で無双する</li>
-              <li>ヒロイン？聖女？いいえ、オールワークスメイドです(誇)！</li>
-            </ul>
-          </div>
-        </div>
-        <p style="margin:20px 0 0;text-align:center"><a href="./favorites/" style="display:inline-block;padding:10px 20px;border:1px solid #006F7A;border-radius:8px;text-decoration:none;font-weight:700">画像付きでお気に入り作品を見る</a></p>
       </div>
     </section>
 
