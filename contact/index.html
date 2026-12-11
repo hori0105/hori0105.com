@@ -526,6 +526,19 @@
       line-height: 1;
     }
 
+
+/* プロフィールのドロップダウン */
+.nav-dropdown{position:relative;display:inline-flex;align-items:center}
+.nav-profile-link{display:inline-block}
+.nav-submenu{display:none;position:absolute;top:100%;left:0;min-width:150px;padding:8px 0;background:var(--color-navy, #0B1F2A);border:1px solid rgba(255,255,255,.16);border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.2);z-index:200}
+.nav-submenu a{display:block;padding:9px 16px;white-space:nowrap;color:var(--color-white, #fff);text-decoration:none}
+.nav-submenu a:hover,.nav-submenu a:focus{color:var(--color-cyan, #00FFFF);background:rgba(255,255,255,.08)}
+.nav-dropdown:hover .nav-submenu,.nav-dropdown:focus-within .nav-submenu{display:block}
+@media(max-width:767px){
+  .nav-dropdown{display:flex;flex-direction:column;align-items:stretch;width:100%}
+  .nav-submenu{display:block;position:static;min-width:0;padding:0 0 0 14px;border:0;border-radius:0;box-shadow:none;background:transparent}
+  .nav-submenu a{padding:5px 0 5px 10px}
+}
 </style>
 </head>
 <body>
@@ -545,7 +558,10 @@
 
       <nav id="global-nav" class="global-nav" aria-label="メインナビゲーション">
         <a href="../works/">ギャラリー</a>
-        <a href="../profile/">プロフィール</a>
+        <div class="nav-dropdown">
+          <a class="nav-profile-link" href="../profile/">プロフィール</a>
+          <div class="nav-submenu"><a href="../profile/favorites/">好きな物</a></div>
+        </div>
         <a href="../news/">NEWS</a>
         <a href="../minecraft/">Minecraft</a>
         <a href="../contact/" class="nav-cta" aria-current="page"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 2 9 15"/><path d="m22 2-7 20-4-9-9-4Z"/></svg><span>お問い合わせ</span></a>
