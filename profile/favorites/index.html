@@ -33,12 +33,22 @@ footer{margin-top:24px;padding:34px 0;background:var(--navy);color:white}
 .footer-links{display:flex;gap:18px;flex-wrap:wrap}.footer-links a{color:var(--cyan);text-decoration:none;font-weight:600}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.header-inner{align-items:flex-start;flex-direction:column}nav{gap:12px}.grid,.list-grid{grid-template-columns:1fr}.card img{height:220px}}
+
+/* プロフィールのドロップダウン */
+.nav-dropdown{position:relative;display:inline-flex;align-items:center}
+.nav-submenu{display:none;position:absolute;top:100%;left:0;min-width:150px;padding:8px 0;background:var(--navy);border:1px solid #ffffff22;border-radius:8px;z-index:200}
+.nav-submenu a{display:block;padding:8px 14px;white-space:nowrap;color:white;text-decoration:none}
+.nav-dropdown:hover .nav-submenu,.nav-dropdown:focus-within .nav-submenu{display:block}
+@media(max-width:600px){.nav-dropdown{display:flex;flex-direction:column;align-items:flex-start}.nav-submenu{display:block;position:static;padding:0 0 0 12px;border:0;background:transparent}.nav-submenu a{padding:4px 0}}
 </style>
 </head>
 <body>
 <header><div class="container header-inner">
 <a class="brand" href="/"><img src="/favicon.png" alt="">hori/ホリの取扱説明書</a>
-<nav aria-label="メインナビゲーション"><a href="/">ホーム</a><a href="/works/">ギャラリー</a><a href="/profile/">プロフィール</a><a href="/news/">NEWS</a><a href="/minecraft/">Minecraft</a><a href="/contact/">お問い合わせ</a></nav>
+<nav aria-label="メインナビゲーション"><a href="/">ホーム</a><a href="/works/">ギャラリー</a><div class="nav-dropdown">
+          <a class="nav-profile-link" href="/profile/">プロフィール</a>
+          <div class="nav-submenu"><a href="/profile/favorites/">好きな物</a></div>
+        </div><a href="/news/">NEWS</a><a href="/minecraft/">Minecraft</a><a href="/contact/">お問い合わせ</a></nav>
 </div></header>
 <main>
 <div class="hero"><div class="container"><p><a href="/profile/">プロフィール</a> / 好きなゲーム・アニメ</p><h1>好きなゲーム・アニメ</h1><p>お気に入りの作品をまとめています。</p></div></div>
