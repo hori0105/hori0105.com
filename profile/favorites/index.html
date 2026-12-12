@@ -40,6 +40,47 @@ footer{margin-top:24px;padding:34px 0;background:var(--navy);color:white}
 .nav-submenu a{display:block;padding:8px 14px;white-space:nowrap;color:white;text-decoration:none}
 .nav-dropdown:hover .nav-submenu,.nav-dropdown:focus-within .nav-submenu{display:block}
 @media(max-width:600px){.nav-dropdown{display:flex;flex-direction:column;align-items:flex-start}.nav-submenu{display:block;position:static;padding:0 0 0 12px;border:0;background:transparent}.nav-submenu a{padding:4px 0}}
+
+/* スマートフォン：ナビゲーションの折り返しを整える */
+@media(max-width:600px){
+  .header-inner{gap:14px;padding:14px 0 16px}
+  .brand{font-size:1rem}
+  nav{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    align-items:start;
+    gap:8px 10px;
+    width:100%;
+  }
+  nav>a{
+    display:block;
+    min-width:0;
+    white-space:nowrap;
+    font-size:.92rem;
+    line-height:1.6;
+  }
+  .nav-dropdown{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    min-width:0;
+  }
+  .nav-profile-link{white-space:nowrap;font-size:.92rem;line-height:1.6}
+  .nav-submenu{
+    display:block;
+    position:static;
+    min-width:0;
+    padding:2px 0 0 8px;
+    border:0;
+    background:transparent;
+  }
+  .nav-submenu a{
+    padding:0;
+    white-space:nowrap;
+    font-size:.88rem;
+    line-height:1.6;
+  }
+}
 </style>
 </head>
 <body>
