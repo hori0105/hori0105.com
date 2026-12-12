@@ -81,16 +81,50 @@ footer{margin-top:24px;padding:34px 0;background:var(--navy);color:white}
     line-height:1.6;
   }
 }
+
+/* 共通ページと同じスマートフォン用ヘッダー */
+.site-header{position:sticky;top:0;z-index:100;background:var(--navy);color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px;padding:12px 0}
+.brand{display:inline-flex;align-items:center;gap:.55rem;color:#fff;text-decoration:none;font-size:1.15rem;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.brand-icon{width:30px;height:30px;flex:0 0 30px;object-fit:contain;border-radius:6px}
+.nav-toggle{display:none;background:transparent;color:var(--cyan);border:1px solid var(--cyan);border-radius:6px;padding:6px 12px;font-size:.95rem;font-weight:700;cursor:pointer}
+.global-nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.global-nav a{color:#fff;text-decoration:none;font-size:.95rem;font-weight:500}
+.global-nav a:hover,.global-nav a[aria-current="page"]{color:var(--cyan)}
+.nav-cta{display:inline-block;background:var(--cyan);color:var(--navy)!important;padding:8px 16px;border-radius:6px;font-weight:700!important}
+@media(max-width:767px){
+  .nav-toggle{display:inline-block}
+  .global-nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14)}
+  .global-nav.is-open{display:flex}
+  .global-nav a:not(.nav-cta){padding:6px 0}
+  .nav-cta{text-align:center}
+  .header-inner{flex-wrap:wrap;flex-direction:row;align-items:center}
+  .brand{font-size:clamp(.9rem,4.1vw,1.15rem)}
+  .nav-dropdown{display:flex;flex-direction:column;align-items:flex-start}
+  .nav-submenu{display:block;position:static;padding:0 0 0 12px;border:0;background:transparent}
+  .nav-submenu a{padding:4px 0;white-space:nowrap}
+}
+
 </style>
 </head>
 <body>
-<header><div class="container header-inner">
-<a class="brand" href="/"><img src="/favicon.png" alt="">hori/ホリの取扱説明書</a>
-<nav aria-label="メインナビゲーション"><a href="/">ホーム</a><a href="/works/">ギャラリー</a><div class="nav-dropdown">
-          <a class="nav-profile-link" href="/profile/">プロフィール</a>
-          <div class="nav-submenu"><a href="/profile/favorites/">好きな物</a></div>
-        </div><a href="/news/">NEWS</a><a href="/minecraft/">Minecraft</a><a href="/contact/">お問い合わせ</a></nav>
-</div></header>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/"><img class="brand-icon" src="/favicon.png" alt="" aria-hidden="true">hori/ホリの取扱説明書</a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="global-nav" onclick="toggleMenu(this)">メニュー</button>
+    <nav id="global-nav" class="global-nav" aria-label="メインナビゲーション">
+      <a href="/">ホーム</a>
+      <a href="/works/">ギャラリー</a>
+      <div class="nav-dropdown">
+        <a class="nav-profile-link" href="/profile/">プロフィール</a>
+        <div class="nav-submenu"><a href="/profile/favorites/" aria-current="page">好きな物</a></div>
+      </div>
+      <a href="/news/">NEWS</a>
+      <a href="/minecraft/">Minecraft</a>
+      <a href="/contact/" class="nav-cta">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
 <main>
 <div class="hero"><div class="container"><p><a href="/profile/">プロフィール</a> / 好きな物</p><h1>好きな物</h1><p>好きなゲームとアニメを、各公式サイト・公式関連サイトの画像とともに紹介しています。</p></div></div>
 <section><div class="container">
@@ -162,4 +196,11 @@ footer{margin-top:24px;padding:34px 0;background:var(--navy);color:white}
 </div></section>
 </main>
 <footer><div class="container footer-inner"><div><p class="footer-brand">hori/ホリの取扱説明書</p><p class="footer-copy">© hori0105.com</p></div><div class="footer-links"><a href="https://youtube.com/@hori0105" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://x.com/hori0105" target="_blank" rel="noopener noreferrer">X / SNS</a><a href="/contact/">お問い合わせ</a></div></div></footer>
+<script>
+function toggleMenu(button){
+  const nav=document.getElementById('global-nav');
+  const isOpen=nav.classList.toggle('is-open');
+  button.setAttribute('aria-expanded',String(isOpen));
+}
+</script>
 </body></html>
