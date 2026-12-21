@@ -598,6 +598,20 @@
   .nav-submenu{display:block;position:static;min-width:0;padding:0 0 0 14px;border:0;border-radius:0;box-shadow:none;background:transparent}
   .nav-submenu a{padding:5px 0 5px 10px}
 }
+
+/* 好きな物：全ページ共通ドロップダウン操作 */
+.nav-profile-row{display:flex;align-items:center;gap:4px}
+.nav-dropdown-toggle{display:none;background:transparent;color:var(--color-cyan, var(--cyan, #00FFFF));border:0;padding:4px 7px;font:inherit;line-height:1;cursor:pointer}
+.nav-dropdown.is-open .nav-dropdown-toggle{transform:rotate(180deg)}
+@media(max-width:767px){
+  .nav-dropdown{align-items:flex-start !important}
+  .nav-profile-row{width:100%;align-items:center}
+  .nav-dropdown-toggle{display:inline-flex;align-items:center;justify-content:center}
+  .nav-dropdown .nav-submenu{display:none !important}
+  .nav-dropdown.is-open .nav-submenu{display:block !important}
+  .nav-submenu{width:100%}
+}
+
 </style>
 </head>
 <body>
@@ -618,7 +632,7 @@
       <nav id="global-nav" class="global-nav" aria-label="メインナビゲーション">
         <a href="../works/">ギャラリー</a>
         <div class="nav-dropdown">
-          <a class="nav-profile-link" href="../profile/" aria-current="page">プロフィール</a>
+          <div class="nav-profile-row"><a class="nav-profile-link" href="/profile/" aria-current="page">プロフィール</a><button type="button" class="nav-dropdown-toggle" aria-label="好きな物メニュー" aria-expanded="false" onclick="toggleProfileDropdown(this)">▾</button></div>
           <div class="nav-submenu"><a href="../profile/favorites/">好きな物</a></div>
         </div>
         <a href="../news/">NEWS</a>
@@ -763,6 +777,12 @@
       const isOpen = nav.classList.toggle('is-open');
       button.setAttribute('aria-expanded', String(isOpen));
     }
-  </script>
+  
+function toggleProfileDropdown(button){
+  const dropdown = button.closest('.nav-dropdown');
+  const isOpen = dropdown.classList.toggle('is-open');
+  button.setAttribute('aria-expanded', String(isOpen));
+}
+</script>
 </body>
 </html>
