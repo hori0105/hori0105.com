@@ -863,7 +863,11 @@ html { font-size: 17px; }
               </tr>
               <tr>
                 <th>対応バージョン</th>
-                <td>最新版対応</td>
+                <td>
+                  <div><strong>Java版：</strong><span id="java-version">取得中…</span></div>
+                  <div><strong>統合版：</strong><span id="bedrock-version">取得中…</span></div>
+                  <span class="status-detail">ServerStatsからページ読み込み時に取得</span>
+                </td>
               </tr>
               <tr>
                 <th>ゲームモード</th>
@@ -883,7 +887,6 @@ html { font-size: 17px; }
                 <td>
                   <span id="java-status" class="live-status checking" aria-live="polite">確認中</span>
                   <span id="java-players" class="status-detail">サーバー情報を取得しています…</span>
-                  <span id="java-version" class="status-detail">Ver. --</span>
                 </td>
               </tr>
               <tr>
@@ -891,7 +894,6 @@ html { font-size: 17px; }
                 <td>
                   <span id="bedrock-status" class="live-status checking" aria-live="polite">確認中</span>
                   <span id="bedrock-players" class="status-detail">サーバー情報を取得しています…</span>
-                  <span id="bedrock-version" class="status-detail">Ver. --</span>
                 </td>
               </tr>
               <tr>
@@ -1010,6 +1012,44 @@ html { font-size: 17px; }
     const STATUS_API_BASE = 'https://api.mcstatus.io/v2/status';
     const STATUS_REFRESH_MS = 60000;
 
+    const SERVERSTATS_API = 'https://serverstats.cc/api/v1/tools/status';
+
+    async function fetchServerStatsVersion(port) {
+      const params = new URLSearchParams({
+        game: 'minecraft',
+        host: Kahlheit_ADDRESS,
+        port: String(port)
+      });
+      const response = await fetch(`${SERVERSTATS_API}?${params.toString()}`, {
+        cache: 'no-store'
+      });
+      if (!response.ok) throw new Error(`ServerStats API returned ${response.status}`);
+      const data = await response.json();
+      if (!data.ok || !data.online || !data.version) {
+        throw new Error(data.message || 'Version information unavailable');
+      }
+      return String(data.version);
+    }
+
+    async function updateSupportedVersions() {
+      const javaElement = document.getElementById('java-version');
+      const bedrockElement = document.getElementById('bedrock-version');
+      javaElement.textContent = '取得中…';
+      bedrockElement.textContent = '取得中…';
+
+      const [javaResult, bedrockResult] = await Promise.allSettled([
+        fetchServerStatsVersion(25565),
+        fetchServerStatsVersion(19132)
+      ]);
+
+      javaElement.textContent = javaResult.status === 'fulfilled'
+        ? `Ver. ${javaResult.value}`
+        : '取得できませんでした';
+      bedrockElement.textContent = bedrockResult.status === 'fulfilled'
+        ? `Ver. ${bedrockResult.value}`
+        : '取得できませんでした';
+    }
+
     async function fetchEditionStatus(edition) {
       const response = await fetch(
         `${STATUS_API_BASE}/${edition}/${encodeURIComponent(Kahlheit_ADDRESS)}?query=false&timeout=5`,
@@ -1024,13 +1064,11 @@ html { font-size: 17px; }
     function showEditionStatus(prefix, data, error) {
       const badge = document.getElementById(`${prefix}-status`);
       const players = document.getElementById(`${prefix}-players`);
-      const version = document.getElementById(`${prefix}-version`);
 
       if (error || !data) {
         badge.textContent = '確認できません';
         badge.className = 'live-status unknown';
         players.textContent = 'ステータス情報を取得できませんでした。';
-        if (version) version.textContent = 'Ver. 取得不可';
         return;
       }
 
@@ -1040,23 +1078,10 @@ html { font-size: 17px; }
         const online = data.players?.online ?? 0;
         const max = data.players?.max ?? '?';
         players.textContent = `プレイヤー：${online} / ${max}`;
-        if (version) {
-          const versionSources = [
-            data.version?.name_clean,
-            data.version?.name,
-            data.version?.name_raw
-          ].filter(Boolean);
-          const versionMatch = versionSources
-            .map(value => String(value).match(/(?:^|[^0-9])(\d+\.\d+(?:\.\d+)?)(?:$|[^0-9])/))
-            .find(Boolean);
-          const versionName = versionMatch ? versionMatch[1] : '取得不可';
-          version.textContent = `Ver. ${versionName}`;
-        }
       } else {
         badge.textContent = 'OFFLINE';
         badge.className = 'live-status offline';
         players.textContent = '現在、サーバーから応答がありません。';
-        if (version) version.textContent = 'Ver. サーバー起動時に取得';
       }
     }
 
@@ -1096,6 +1121,7 @@ html { font-size: 17px; }
     }
 
     updateServerStatus();
+    updateSupportedVersions();
     setInterval(updateServerStatus, STATUS_REFRESH_MS);
   
 function toggleProfileDropdown(button){
