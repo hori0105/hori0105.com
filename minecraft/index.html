@@ -1015,7 +1015,7 @@ html { font-size: 17px; }
 
     function normalizeMinecraftVersion(version) {
       // サーバーソフトウェア名の「Paper」は表示せず、ゲームバージョンのみ表示する。
-      return String(version).replace(/^Paper(?:MC)?\\s*/i, '').trim();
+      return String(version).replace(/^Paper(?:MC)?\s*/i, '').trim();
     }
 
     async function fetchServerStatsVersion(port) {
