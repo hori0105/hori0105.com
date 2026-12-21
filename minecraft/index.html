@@ -864,8 +864,8 @@ html { font-size: 17px; }
               <tr>
                 <th>対応バージョン</th>
                 <td>
-                  <div><span id="java-version">取得中…</span></div>
-                  <div><span id="bedrock-version">取得中…</span></div>
+                  <div><strong>Java Edition：</strong><span id="java-version">取得中…</span></div>
+                  <div><strong>統合版（Bedrock Edition）：</strong><span id="bedrock-version">取得中…</span></div>
                 </td>
               </tr>
               <tr>
@@ -1013,6 +1013,11 @@ html { font-size: 17px; }
 
     const SERVERSTATS_API = 'https://serverstats.cc/api/v1/tools/status';
 
+    function normalizeMinecraftVersion(version) {
+      // サーバーソフトウェア名の「Paper」は表示せず、ゲームバージョンのみ表示する。
+      return String(version).replace(/^Paper(?:MC)?\\s*/i, '').trim();
+    }
+
     async function fetchServerStatsVersion(port) {
       const params = new URLSearchParams({
         game: 'minecraft',
@@ -1027,7 +1032,7 @@ html { font-size: 17px; }
       if (!data.ok || !data.online || !data.version) {
         throw new Error(data.message || 'Version information unavailable');
       }
-      return String(data.version);
+      return normalizeMinecraftVersion(data.version);
     }
 
     async function fetchVersionWithFallback(port, edition) {
@@ -1039,7 +1044,7 @@ html { font-size: 17px; }
         const data = await fetchEditionStatus(edition);
         const version = data.version?.name_clean || data.version?.name_raw || data.version?.name;
         if (!data.online || !version) throw serverStatsError;
-        return String(version);
+        return normalizeMinecraftVersion(version);
       }
     }
 
