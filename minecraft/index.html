@@ -1030,6 +1030,19 @@ html { font-size: 17px; }
       return String(data.version);
     }
 
+    async function fetchVersionWithFallback(port, edition) {
+      try {
+        return await fetchServerStatsVersion(port);
+      } catch (serverStatsError) {
+        // ServerStatsのブラウザー経由取得が制限された場合は、
+        // 既存のサーバー状態取得APIから同じエディションのバージョンを取得する。
+        const data = await fetchEditionStatus(edition);
+        const version = data.version?.name_clean || data.version?.name_raw || data.version?.name;
+        if (!data.online || !version) throw serverStatsError;
+        return String(version);
+      }
+    }
+
     async function updateSupportedVersions() {
       const javaElement = document.getElementById('java-version');
       const bedrockElement = document.getElementById('bedrock-version');
@@ -1037,8 +1050,8 @@ html { font-size: 17px; }
       bedrockElement.textContent = '取得中…';
 
       const [javaResult, bedrockResult] = await Promise.allSettled([
-        fetchServerStatsVersion(25565),
-        fetchServerStatsVersion(19132)
+        fetchVersionWithFallback(25565, 'java'),
+        fetchVersionWithFallback(19132, 'bedrock')
       ]);
 
       javaElement.textContent = javaResult.status === 'fulfilled'
